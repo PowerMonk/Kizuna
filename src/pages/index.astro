@@ -4,12 +4,18 @@ import BrandMark from "../components/BrandMark.astro";
 import Icon from "../components/Icon.astro";
 ---
 
-<AppLayout title="Kizuna · Tus lugares favoritos, más cerca" description="Reúne tus puntos, visitas y recompensas favoritas en una sola cartera digital.">
+<AppLayout
+  title="Kizuna · Tus lugares favoritos, más cerca"
+  description="Reúne tus puntos, visitas y recompensas favoritas en una sola cartera digital."
+>
   <div class="min-h-screen overflow-hidden bg-ink">
     <header class="px-4 py-4 sm:px-7 lg:px-10">
       <div class="mx-auto flex max-w-7xl items-center justify-between">
         <BrandMark />
-        <a href="/wallet/" class="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-4 text-xs font-medium text-paper transition hover:border-gold/40 hover:text-gold-bright">
+        <a
+          href="/wallet/"
+          class="inline-flex min-h-10 items-center justify-center rounded-full border border-line px-4 text-xs font-medium text-paper transition hover:border-gold/40 hover:text-gold-bright"
+        >
           Mi cartera
         </a>
       </div>
@@ -22,17 +28,25 @@ import Icon from "../components/Icon.astro";
             <Icon name="sparkles" size={14} /> Un detalle que invita a volver
           </span>
           <h1 class="mt-6 max-w-2xl font-display text-4xl font-semibold leading-[1.08] tracking-[-0.045em] text-paper sm:text-5xl lg:text-6xl">
-            Todos tus lugares favoritos.<br />
+            Todos tus lugares favoritos.
+            <br />
             <span class="text-gold-bright">En una sola cartera.</span>
           </h1>
           <p class="mt-5 max-w-xl text-sm leading-7 text-paper-muted sm:text-base">
-            Tus visitas, puntos y regalos de siempre, juntos en tu celular. Sin descargar una app y con la personalidad de cada lugar que te gusta.
+            Tus visitas, puntos y regalos de siempre, juntos en tu celular. Sin
+            descargar una app y con la personalidad de cada lugar que te gusta.
           </p>
           <div class="mt-7 flex flex-col gap-3 sm:flex-row">
-            <a href="/wallet/" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-ink transition hover:bg-gold-bright">
+            <a
+              href="/wallet/"
+              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-ink transition hover:bg-gold-bright"
+            >
               Abrir mi cartera <Icon name="arrow-up-right" size={17} />
             </a>
-            <a href="/negocio/" class="inline-flex min-h-12 items-center justify-center rounded-xl border border-line px-5 text-sm font-medium text-paper-muted transition hover:border-paper-muted/50 hover:text-paper">
+            <a
+              href="/negocio/"
+              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-line px-5 text-sm font-medium text-paper-muted transition hover:border-paper-muted/50 hover:text-paper"
+            >
               Tengo un negocio
             </a>
           </div>
@@ -42,35 +56,74 @@ import Icon from "../components/Icon.astro";
           </div>
         </div>
 
-        <div class="relative mx-auto h-[360px] w-full max-w-[500px] sm:h-[440px]" aria-label="Tarjetas de membresía de distintos comercios">
-          <article class="absolute inset-x-10 top-4 h-56 rotate-6 overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#e987a7] via-[#efa6bd] to-[#f4c0d0] p-5 text-[#42182d] shadow-2xl shadow-black/30 sm:inset-x-14 sm:h-64">
+        <div
+          class="relative mx-auto h-90 w-full max-w-125 sm:h-110"
+          aria-label="Tarjetas de membresía de distintos comercios"
+        >
+          <article class="absolute inset-x-10 top-4 h-56 rotate-6 overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br from-[#e987a7] via-[#efa6bd] to-[#f4c0d0] p-5 text-[#42182d] shadow-2xl shadow-black/30 sm:inset-x-14 sm:h-64">
             <span class="absolute -right-10 -top-14 size-48 rounded-full bg-white/25"></span>
             <div class="relative flex items-start justify-between">
-              <div><p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#713c53]">Estudio de uñas</p><h2 class="mt-1 text-lg font-bold sm:text-xl">Lumi Nails</h2></div>
-              <span class="grid size-10 place-items-center rounded-full bg-white text-lg text-[#642c47]">✦</span>
+              <div>
+                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#713c53]">
+                  Estudio de uñas
+                </p>
+                <h2 class="mt-1 text-lg font-bold sm:text-xl">Lumi Nails</h2>
+              </div>
+              <span class="grid size-10 place-items-center rounded-full bg-white text-lg text-[#642c47]">
+                ✦
+              </span>
             </div>
-            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] text-[#713c53]"><span>Miembro</span><span>09 visitas</span></div>
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] text-[#713c53]">
+              <span>Miembro</span>
+              <span>09 visitas</span>
+            </div>
           </article>
 
-          <article class="absolute inset-x-2 top-16 z-10 h-56 -rotate-3 overflow-hidden rounded-3xl border border-white/15 bg-gradient-to-br from-[#b82f26] via-[#d94228] to-[#ef602e] p-5 text-white shadow-2xl shadow-black/40 sm:inset-x-5 sm:top-20 sm:h-64">
+          <article class="absolute inset-x-2 top-16 z-10 h-56 -rotate-3 overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br from-[#b82f26] via-[#d94228] to-[#ef602e] p-5 text-white shadow-2xl shadow-black/40 sm:inset-x-5 sm:top-20 sm:h-64">
             <span class="absolute -right-12 -top-16 size-52 rounded-full bg-[#ff9a45]/25"></span>
             <div class="relative flex items-start justify-between">
-              <div><p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#ffe1cb]">Restaurante</p><h2 class="mt-1 text-lg font-bold sm:text-xl">Alitas Fuego</h2></div>
-              <span class="grid size-10 place-items-center rounded-full bg-[#ffd348] text-xl text-[#722411]">♨</span>
+              <div>
+                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#ffe1cb]">
+                  Restaurante
+                </p>
+                <h2 class="mt-1 text-lg font-bold sm:text-xl">Alitas Fuego</h2>
+              </div>
+              <span class="grid size-10 place-items-center rounded-full bg-[#ffd348] text-xl text-[#722411]">
+                ♨
+              </span>
             </div>
-            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] text-[#ffe1cb]"><span>Miembro</span><span>04 visitas · 6</span></div>
+            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] text-[#ffe1cb]">
+              <span>Miembro</span>
+              <span>04 visitas · 6</span>
+            </div>
           </article>
 
-          <article class="absolute inset-x-7 top-36 z-20 h-56 rotate-2 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br from-[#12513d] via-[#176448] to-[#0d422f] p-5 text-white shadow-2xl shadow-black/50 sm:inset-x-10 sm:top-44 sm:h-64">
+          <article class="absolute inset-x-7 top-36 z-20 h-56 rotate-2 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-[#12513d] via-[#176448] to-[#0d422f] p-5 text-white shadow-2xl shadow-black/50 sm:inset-x-10 sm:top-44 sm:h-64">
             <span class="absolute -right-12 -top-16 size-52 rounded-full bg-[#85ff45]/15"></span>
             <div class="relative flex items-start justify-between">
-              <div><p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#c1e0d1]">Gimnasio</p><h2 class="mt-1 text-lg font-bold sm:text-xl">Pulso Gym</h2></div>
-              <span class="grid size-10 place-items-center rounded-full bg-[#85ff45] text-base text-[#143b2c]">◆</span>
+              <div>
+                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#c1e0d1]">
+                  Gimnasio
+                </p>
+                <h2 class="mt-1 text-lg font-bold sm:text-xl">Pulso Gym</h2>
+              </div>
+              <span class="grid size-10 place-items-center rounded-full bg-[#85ff45] text-base text-[#143b2c]">
+                ◆
+              </span>
             </div>
             <div class="relative mt-7 flex gap-1.5">
-              {Array.from({ length: 10 }, (_, index) => <span class:list={["size-3 rounded-full border border-[#85ff45] sm:size-3.5", index < 7 ? "bg-[#85ff45]" : "bg-transparent"]}></span>)}
+              {Array.from({ length: 10 }, (_, index) => (
+                <span
+                  class:list={[
+                    "size-3 rounded-full border border-[#85ff45] sm:size-3.5",
+                    index < 7 ? "bg-[#85ff45]" : "bg-transparent",
+                  ]}
+                ></span>
+              ))}
             </div>
-            <p class="relative mt-2 text-[10px] text-[#c1e0d1]">Te faltan 5 visitas · Smoothie proteico</p>
+            <p class="relative mt-2 text-[10px] text-[#c1e0d1]">
+              Te faltan 5 visitas · Smoothie proteico
+            </p>
           </article>
         </div>
       </section>
@@ -78,16 +131,42 @@ import Icon from "../components/Icon.astro";
       <section class="border-y border-line bg-panel/70">
         <div class="mx-auto grid max-w-7xl gap-5 px-4 py-8 sm:grid-cols-3 sm:px-7 sm:py-10 lg:px-10">
           <article class="flex gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-aqua/10 text-aqua"><Icon name="wallet" size={19} /></span>
-            <div><h2 class="text-sm font-semibold text-paper">Todo en un lugar</h2><p class="mt-1 text-xs leading-relaxed text-paper-muted">Una cartera digital para los comercios que ya forman parte de tu vida.</p></div>
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-aqua/10 text-aqua">
+              <Icon name="wallet" size={19} />
+            </span>
+            <div>
+              <h2 class="text-sm font-semibold text-paper">Todo en un lugar</h2>
+              <p class="mt-1 text-xs leading-relaxed text-paper-muted">
+                Una cartera digital para los comercios que ya forman parte de tu
+                vida.
+              </p>
+            </div>
           </article>
           <article class="flex gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-lavender/10 text-lavender"><Icon name="gift" size={19} /></span>
-            <div><h2 class="text-sm font-semibold text-paper">Cada negocio, a su manera</h2><p class="mt-1 text-xs leading-relaxed text-paper-muted">Tarjetas con los colores y estilo de tus lugares favoritos.</p></div>
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-lavender/10 text-lavender">
+              <Icon name="gift" size={19} />
+            </span>
+            <div>
+              <h2 class="text-sm font-semibold text-paper">
+                Cada negocio, a su manera
+              </h2>
+              <p class="mt-1 text-xs leading-relaxed text-paper-muted">
+                Tarjetas con los colores y estilo de tus lugares favoritos.
+              </p>
+            </div>
           </article>
           <article class="flex gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-coral/10 text-coral"><Icon name="scan" size={19} /></span>
-            <div><h2 class="text-sm font-semibold text-paper">Listo cuando lo necesitas</h2><p class="mt-1 text-xs leading-relaxed text-paper-muted">Abre tu código desde el celular y suma tu próxima visita.</p></div>
+            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-coral/10 text-coral">
+              <Icon name="scan" size={19} />
+            </span>
+            <div>
+              <h2 class="text-sm font-semibold text-paper">
+                Listo cuando lo necesitas
+              </h2>
+              <p class="mt-1 text-xs leading-relaxed text-paper-muted">
+                Abre tu código desde el celular y suma tu próxima visita.
+              </p>
+            </div>
           </article>
         </div>
       </section>
