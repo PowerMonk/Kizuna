@@ -1,62 +1,141 @@
 ---
 import Icon from "./Icon.astro";
 import MembershipCard from "./MembershipCard.astro";
-import type { WalletMembership } from "../data/mock-data";
+import type { WalletMembership, WalletOffer } from "../data/mock-data";
 
 interface Props {
   memberships: WalletMembership[];
+  offers: WalletOffer[];
 }
 
-const { memberships } = Astro.props;
+const { memberships, offers } = Astro.props;
 ---
 
 <div class="mt-4 flex flex-col px-1 pb-5">
   {memberships.map((membership, index) => (
-    <MembershipCard {...membership} stackIndex={index} />
+    <MembershipCard
+      {...membership}
+      stackIndex={index}
+      offers={offers.filter((offer) => offer.businessId === membership.id)}
+    />
   ))}
 </div>
 
-<dialog data-membership-dialog aria-labelledby="membership-dialog-title" class="m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-line bg-panel p-0 text-paper shadow-2xl backdrop:bg-ink/80 backdrop:backdrop-blur-sm">
+<dialog
+  data-membership-dialog
+  data-content-visible="false"
+  aria-label="Tarjeta de membresía y promociones"
+  class="wallet-membership-dialog m-auto w-[calc(100%-2rem)] max-w-lg rounded-3xl border border-line bg-panel p-0 text-paper shadow-2xl"
+>
   <div class="p-5 sm:p-7">
-    <header class="flex items-start justify-between gap-4">
-      <div>
-        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">Detalle de membresía</p>
-        <p data-dialog-category class="mt-1 text-xs text-paper-muted"></p>
-      </div>
-      <button data-dialog-close type="button" class="grid size-9 place-items-center rounded-full border border-line text-paper-muted transition hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" aria-label="Cerrar detalle">
+    <header class="relative flex min-h-9 items-center justify-center">
+      <p class="text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">
+        Tu tarjeta Kizuna
+      </p>
+      <button
+        data-dialog-close
+        type="button"
+        class="absolute right-0 top-1/2 grid size-9 -translate-y-1/2 place-items-center rounded-full border border-line text-paper-muted transition hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+        aria-label="Cerrar detalle"
+      >
         <Icon name="close" size={17} />
       </button>
     </header>
 
-    <article data-dialog-card class="relative isolate mt-5 overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br p-5 text-white sm:p-6">
-      <span data-dialog-orb class="pointer-events-none absolute -right-12 -top-20 size-56 rounded-full"></span>
-      <div class="relative flex items-start justify-between gap-4">
-        <div>
-          <p data-dialog-card-category class="text-[9px] font-semibold uppercase tracking-[0.2em] opacity-80"></p>
-          <h2 id="membership-dialog-title" data-dialog-name class="mt-1 font-display text-2xl font-bold tracking-tight"></h2>
-        </div>
-        <span data-dialog-mark class="grid size-11 shrink-0 place-items-center rounded-full text-xl"></span>
-      </div>
-      <div class="absolute inset-x-5 bottom-4 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] sm:inset-x-6 sm:bottom-5">
-        <span class="opacity-80">Miembro</span>
-        <span data-dialog-member-since class="opacity-80"></span>
-      </div>
-    </article>
+    <div class="wallet-flip-scene relative mt-5 aspect-[1.55] min-h-60 w-full">
+      <div data-flip-card class="wallet-flip-card absolute inset-0">
+        <article
+          data-flip-front
+          aria-hidden="false"
+          class="wallet-flip-face absolute inset-0 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br p-5 text-white sm:p-6"
+        >
+          <span
+            data-front-orb
+            class="pointer-events-none absolute -right-12 -top-20 size-56 rounded-full"
+          ></span>
+          <div class="relative flex items-start justify-between gap-4">
+            <div class="min-w-0">
+              <p
+                data-front-category
+                class="text-[9px] font-semibold uppercase tracking-[0.2em] opacity-80"
+              ></p>
+              <h2
+                data-front-name
+                class="mt-1 truncate font-display text-2xl font-bold tracking-tight"
+              ></h2>
+            </div>
+            <span
+              data-front-mark
+              class="grid size-11 shrink-0 place-items-center rounded-full text-xl"
+            ></span>
+          </div>
+          <div
+            data-front-stamps
+            class="relative mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2"
+          ></div>
+          <div class="absolute inset-x-5 bottom-4 flex items-center justify-between gap-3 text-[9px] font-semibold uppercase tracking-[0.16em] sm:inset-x-6 sm:bottom-5">
+            <span class="opacity-80">Miembro</span>
+            <span class="flex items-center gap-2">
+              <span data-front-points class="opacity-90"></span>
+              <span data-front-member-since class="opacity-80"></span>
+            </span>
+          </div>
+        </article>
 
-    <section class="mt-4 rounded-2xl border border-line bg-ink p-4 sm:p-5">
-      <div class="flex items-start justify-between gap-4">
-        <div>
-          <p class="text-[10px] font-semibold uppercase tracking-[0.15em] text-muted">Tu recompensa</p>
-          <p data-dialog-reward class="mt-1 text-base font-semibold text-paper"></p>
-        </div>
-        <p data-dialog-points class="shrink-0 rounded-full border border-line bg-panel px-3 py-1.5 text-xs font-medium text-paper-muted"></p>
+        <article
+          data-flip-back
+          aria-hidden="true"
+          class="wallet-flip-face wallet-flip-back absolute inset-0 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br p-4 text-white sm:p-5"
+        >
+          <span
+            data-back-orb
+            class="pointer-events-none absolute -right-12 -top-20 size-52 rounded-full"
+          ></span>
+          <div class="relative flex items-start justify-between gap-3">
+            <div class="min-w-0">
+              <p class="text-[9px] font-semibold uppercase tracking-[0.18em] opacity-80">
+                Promociones para ti
+              </p>
+              <h2
+                data-back-name
+                class="mt-1 truncate text-base font-bold sm:text-lg"
+              ></h2>
+            </div>
+            <span
+              data-back-mark
+              class="grid size-9 shrink-0 place-items-center rounded-full text-base"
+            ></span>
+          </div>
+          <div
+            data-flip-content
+            class="wallet-flip-content relative mt-3 grid gap-1.5"
+          ></div>
+          <div class="absolute inset-x-4 bottom-3 border-t border-white/20 pt-2.5 sm:inset-x-5">
+            <div class="flex items-center justify-between gap-3">
+              <p
+                data-back-reward
+                class="truncate text-[10px] font-semibold sm:text-xs"
+              ></p>
+              <p data-back-progress class="shrink-0 text-[9px] opacity-80"></p>
+            </div>
+            <progress
+              data-back-progressbar
+              class="mt-1.5 h-1.5 w-full accent-gold"
+              max="10"
+              value="0"
+              aria-label="Avance hacia tu recompensa"
+            ></progress>
+          </div>
+        </article>
       </div>
-      <progress data-dialog-progress class="mt-4 h-2 w-full accent-gold" max="10" value="0" aria-label="Avance hacia tu recompensa"></progress>
-      <p data-dialog-remaining class="mt-3 text-xs leading-relaxed text-paper-muted"></p>
-    </section>
+    </div>
 
-    <button data-dialog-close type="button" class="mt-5 min-h-12 w-full rounded-2xl bg-gold px-4 text-sm font-semibold text-ink transition hover:bg-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold">
-      Listo
+    <button
+      data-dialog-close
+      type="button"
+      class="mt-5 min-h-12 w-full rounded-2xl bg-gold px-4 text-sm font-semibold text-ink transition hover:bg-gold-bright focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold"
+    >
+      Volver a mis tarjetas
     </button>
   </div>
 </dialog>

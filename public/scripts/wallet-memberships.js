@@ -4,17 +4,25 @@ const triggers = Array.from(
 const dialog = document.querySelector("[data-membership-dialog]");
 
 if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
-  const dialogCard = dialog.querySelector("[data-dialog-card]");
-  const dialogOrb = dialog.querySelector("[data-dialog-orb]");
-  const dialogMark = dialog.querySelector("[data-dialog-mark]");
-  const category = dialog.querySelector("[data-dialog-category]");
-  const cardCategory = dialog.querySelector("[data-dialog-card-category]");
-  const name = dialog.querySelector("[data-dialog-name]");
-  const memberSince = dialog.querySelector("[data-dialog-member-since]");
-  const reward = dialog.querySelector("[data-dialog-reward]");
-  const pointsLabel = dialog.querySelector("[data-dialog-points]");
-  const progress = dialog.querySelector("[data-dialog-progress]");
-  const remainingLabel = dialog.querySelector("[data-dialog-remaining]");
+  const flipCard = dialog.querySelector("[data-flip-card]");
+  const front = dialog.querySelector("[data-flip-front]");
+  const back = dialog.querySelector("[data-flip-back]");
+  const frontCard = dialog.querySelector("[data-flip-front]");
+  const backCard = dialog.querySelector("[data-flip-back]");
+  const frontOrb = dialog.querySelector("[data-front-orb]");
+  const backOrb = dialog.querySelector("[data-back-orb]");
+  const frontCategory = dialog.querySelector("[data-front-category]");
+  const frontName = dialog.querySelector("[data-front-name]");
+  const frontMark = dialog.querySelector("[data-front-mark]");
+  const frontStamps = dialog.querySelector("[data-front-stamps]");
+  const frontPoints = dialog.querySelector("[data-front-points]");
+  const frontMemberSince = dialog.querySelector("[data-front-member-since]");
+  const backName = dialog.querySelector("[data-back-name]");
+  const backMark = dialog.querySelector("[data-back-mark]");
+  const backOffers = dialog.querySelector("[data-flip-content]");
+  const backReward = dialog.querySelector("[data-back-reward]");
+  const backProgress = dialog.querySelector("[data-back-progress]");
+  const backProgressBar = dialog.querySelector("[data-back-progressbar]");
 
   const themes = {
     coffee: {
@@ -23,6 +31,8 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
       muted: ["text-[#f0cba9]"],
       orb: ["bg-[#f3c58f]/20"],
       mark: ["bg-[#efbb83]", "text-[#51321e]"],
+      stamp: ["border-[#efbb83]", "bg-[#efbb83]"],
+      emptyStamp: ["border-[#efbb83]/80"],
     },
     fire: {
       surface: ["from-[#b82f26]", "via-[#d94228]", "to-[#ef602e]"],
@@ -30,6 +40,8 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
       muted: ["text-[#ffe1cb]"],
       orb: ["bg-[#ff9a45]/25"],
       mark: ["bg-[#ffd348]", "text-[#722411]"],
+      stamp: ["border-[#ffd348]", "bg-[#ffd348]"],
+      emptyStamp: ["border-[#ffd348]/85"],
     },
     barber: {
       surface: ["from-[#253a66]", "via-[#1a2c50]", "to-[#101b34]"],
@@ -37,6 +49,8 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
       muted: ["text-[#c6d0e7]"],
       orb: ["bg-[#ffffff]/10"],
       mark: ["bg-[#e2b627]", "text-[#1a1b22]"],
+      stamp: ["border-[#e2b627]", "bg-[#e2b627]"],
+      emptyStamp: ["border-[#e2b627]/80"],
     },
     nails: {
       surface: ["from-[#e887a6]", "via-[#efa3bb]", "to-[#f4bfd0]"],
@@ -44,6 +58,8 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
       muted: ["text-[#713c53]"],
       orb: ["bg-white/25"],
       mark: ["bg-white", "text-[#642c47]"],
+      stamp: ["border-white", "bg-white"],
+      emptyStamp: ["border-white/80"],
     },
     fitness: {
       surface: ["from-[#12513d]", "via-[#176448]", "to-[#0d422f]"],
@@ -51,6 +67,8 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
       muted: ["text-[#c1e0d1]"],
       orb: ["bg-[#85ff45]/15"],
       mark: ["bg-[#85ff45]", "text-[#143b2c]"],
+      stamp: ["border-[#85ff45]", "bg-[#85ff45]"],
+      emptyStamp: ["border-[#85ff45]/85"],
     },
   };
 
@@ -62,23 +80,66 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
   ).matches;
 
   let activeTrigger;
-  let openTimer;
+  let liftTimer;
+  let revealTimer;
+  let closeTimer;
 
   const applyTheme = (themeName) => {
     const theme = themes[themeName] ?? themes.coffee;
     const themedElements = [
-      { element: dialogCard, classes: [...theme.surface, ...theme.text] },
-      { element: category, classes: theme.muted },
-      { element: cardCategory, classes: theme.muted },
-      { element: memberSince, classes: theme.muted },
-      { element: dialogOrb, classes: theme.orb },
-      { element: dialogMark, classes: theme.mark },
+      { element: frontCard, classes: [...theme.surface, ...theme.text] },
+      { element: backCard, classes: [...theme.surface, ...theme.text] },
+      { element: frontCategory, classes: theme.muted },
+      { element: frontMemberSince, classes: theme.muted },
+      { element: frontOrb, classes: theme.orb },
+      { element: backOrb, classes: theme.orb },
+      { element: frontMark, classes: theme.mark },
+      { element: backMark, classes: theme.mark },
     ];
 
     themedElements.forEach(({ element, classes }) => {
       if (!element) return;
       element.classList.remove(...allThemeClasses);
       element.classList.add(...classes);
+    });
+
+    return theme;
+  };
+
+  const fillOffers = (offers) => {
+    if (!backOffers) return;
+    backOffers.replaceChildren();
+
+    if (offers.length === 0) {
+      const emptyState = document.createElement("p");
+      emptyState.className = "rounded-xl border border-white/20 bg-black/10 px-3 py-2 text-[10px] leading-relaxed opacity-85";
+      emptyState.textContent = "Pronto habrá nuevas promociones para ti.";
+      backOffers.append(emptyState);
+      return;
+    }
+
+    offers.slice(0, 2).forEach((offer) => {
+      const item = document.createElement("article");
+      item.className = "rounded-xl border border-white/20 bg-black/10 px-2.5 py-1.5";
+
+      const heading = document.createElement("div");
+      heading.className = "flex items-center justify-between gap-2";
+
+      const title = document.createElement("p");
+      title.className = "truncate text-[10px] font-semibold leading-snug sm:text-xs";
+      title.textContent = offer.title;
+
+      const expiry = document.createElement("span");
+      expiry.className = "shrink-0 text-[9px] opacity-80";
+      expiry.textContent = offer.expires;
+
+      const detail = document.createElement("p");
+      detail.className = "mt-0.5 truncate text-[9px] leading-snug opacity-85";
+      detail.textContent = offer.detail;
+
+      heading.append(title, expiry);
+      item.append(heading, detail);
+      backOffers.append(item);
     });
   };
 
@@ -87,79 +148,149 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
     const points = Number(data.membershipPoints ?? 0);
     const goal = Number(data.membershipGoal ?? 1);
     const remaining = Math.max(0, goal - points);
+    const theme = applyTheme(data.membershipTheme ?? "coffee");
+    let offers = [];
+
+    try {
+      offers = JSON.parse(data.membershipOffers ?? "[]");
+    } catch {
+      offers = [];
+    }
 
     if (
-      !dialogCard ||
-      !dialogOrb ||
-      !dialogMark ||
-      !category ||
-      !cardCategory ||
-      !name ||
-      !memberSince ||
-      !reward ||
-      !pointsLabel ||
-      !(progress instanceof HTMLProgressElement) ||
-      !remainingLabel
+      !flipCard ||
+      !front ||
+      !back ||
+      !frontCategory ||
+      !frontName ||
+      !frontMark ||
+      !frontStamps ||
+      !frontPoints ||
+      !frontMemberSince ||
+      !backName ||
+      !backMark ||
+      !backReward ||
+      !backProgress ||
+      !(backProgressBar instanceof HTMLProgressElement)
     ) {
       return;
     }
 
-    applyTheme(data.membershipTheme ?? "coffee");
-    category.textContent = data.membershipCategory ?? "Membresía";
-    cardCategory.textContent = data.membershipCategory ?? "Membresía";
-    name.textContent = data.membershipName ?? "Tu membresía";
-    memberSince.textContent = `Desde ${data.membershipMemberSince ?? "hoy"}`;
-    reward.textContent = data.membershipReward ?? "Tu próxima recompensa";
-    pointsLabel.textContent = `${points} / ${goal} visitas`;
-    progress.max = goal;
-    progress.value = points;
-    remainingLabel.textContent = remaining === 0
-      ? "¡Ya puedes disfrutar esta recompensa!"
-      : `Te ${remaining === 1 ? "falta 1 visita" : `faltan ${remaining} visitas`} para desbloquear ${data.membershipReward ?? "tu recompensa"}.`;
-    dialogMark.textContent = data.membershipMark ?? "✦";
+    frontCategory.textContent = data.membershipCategory ?? "Membresía";
+    frontName.textContent = data.membershipName ?? "Tu membresía";
+    frontMark.textContent = data.membershipMark ?? "✦";
+    frontPoints.textContent = `${points} / ${goal} visitas`;
+    frontMemberSince.textContent = `Desde ${data.membershipMemberSince ?? "hoy"}`;
+
+    frontStamps.replaceChildren();
+    Array.from({ length: Math.min(goal, 20) }, (_, index) => {
+      const stamp = document.createElement("span");
+      stamp.className = [
+        "size-2.5 rounded-full border",
+        ...(index < points ? theme.stamp : theme.emptyStamp),
+      ].join(" ");
+      stamp.setAttribute("aria-hidden", "true");
+      frontStamps.append(stamp);
+    });
+
+    backName.textContent = data.membershipName ?? "Tu membresía";
+    backMark.textContent = data.membershipMark ?? "✦";
+    backReward.textContent = data.membershipReward ?? "Tu próxima recompensa";
+    backProgress.textContent = `${points}/${goal} · ${remaining === 0 ? "lista para canjear" : `${remaining} ${remaining === 1 ? "visita" : "visitas"} restantes`}`;
+    backProgressBar.max = goal;
+    backProgressBar.value = points;
+    fillOffers(offers);
+
+    flipCard.removeAttribute("data-lifted");
+    flipCard.removeAttribute("data-flipped");
+    flipCard.removeAttribute("data-closing");
+    dialog.dataset.contentVisible = "false";
+    front.removeAttribute("aria-hidden");
+    back.setAttribute("aria-hidden", "true");
   };
 
-  const restoreActiveCard = () => {
-    if (openTimer) {
-      window.clearTimeout(openTimer);
-      openTimer = undefined;
-    }
+  const clearTimers = () => {
+    if (liftTimer) window.clearTimeout(liftTimer);
+    if (revealTimer) window.clearTimeout(revealTimer);
+    if (closeTimer) window.clearTimeout(closeTimer);
+    liftTimer = undefined;
+    revealTimer = undefined;
+    closeTimer = undefined;
+  };
 
-    activeTrigger?.classList.remove("-translate-y-5", "z-30");
+  const restoreCard = () => {
+    clearTimers();
+    flipCard?.removeAttribute("data-lifted");
+    flipCard?.removeAttribute("data-flipped");
+    flipCard?.removeAttribute("data-closing");
+    front?.removeAttribute("aria-hidden");
+    back?.setAttribute("aria-hidden", "true");
+    dialog.removeAttribute("data-content-visible");
+    dialog.removeAttribute("data-closing");
     activeTrigger?.focus({ preventScroll: true });
     activeTrigger = undefined;
   };
 
+  const closeDialog = () => {
+    if (!dialog.open || dialog.dataset.closing === "true") return;
+
+    clearTimers();
+    dialog.dataset.contentVisible = "false";
+    dialog.dataset.closing = "true";
+    flipCard?.setAttribute("data-closing", "true");
+    flipCard?.removeAttribute("data-flipped");
+    flipCard?.removeAttribute("data-lifted");
+    front?.removeAttribute("aria-hidden");
+    back?.setAttribute("aria-hidden", "true");
+
+    closeTimer = window.setTimeout(() => {
+      dialog.close();
+      restoreCard();
+    }, prefersReducedMotion ? 0 : 300);
+  };
+
   triggers.forEach((trigger) => {
     trigger.addEventListener("click", () => {
-      if (activeTrigger && activeTrigger !== trigger) {
-        activeTrigger.classList.remove("-translate-y-5", "z-30");
-      }
-
-      if (openTimer) window.clearTimeout(openTimer);
+      clearTimers();
       activeTrigger = trigger;
       showMembership(trigger);
+      dialog.showModal();
 
-      if (prefersReducedMotion) {
-        dialog.showModal();
+      if (prefersReducedMotion || !flipCard) {
+        flipCard?.setAttribute("data-lifted", "true");
+        flipCard?.setAttribute("data-flipped", "true");
+        dialog.dataset.contentVisible = "true";
+        front?.setAttribute("aria-hidden", "true");
+        back?.removeAttribute("aria-hidden");
         return;
       }
 
-      trigger.classList.add("-translate-y-5", "z-30");
-      openTimer = window.setTimeout(() => {
-        dialog.showModal();
-        openTimer = undefined;
-      }, 160);
+      requestAnimationFrame(() => {
+        flipCard.setAttribute("data-lifted", "true");
+        liftTimer = window.setTimeout(() => {
+          flipCard.setAttribute("data-flipped", "true");
+          front?.setAttribute("aria-hidden", "true");
+          back?.removeAttribute("aria-hidden");
+          revealTimer = window.setTimeout(() => {
+            dialog.dataset.contentVisible = "true";
+        }, 740);
+      }, 300);
+      });
     });
   });
 
   dialog.querySelectorAll("[data-dialog-close]").forEach((button) => {
-    button.addEventListener("click", () => dialog.close());
+    button.addEventListener("click", closeDialog);
+  });
+
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeDialog();
   });
 
   dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
+    if (event.target === dialog) closeDialog();
   });
 
-  dialog.addEventListener("close", restoreActiveCard);
+  dialog.addEventListener("close", restoreCard);
 }

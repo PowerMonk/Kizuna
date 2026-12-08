@@ -22,6 +22,10 @@
   --font-display: "Avenir Next", Avenir, Inter, ui-sans-serif, system-ui, sans-serif;
 
   --animate-card-pop: card-pop 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-wallet-backdrop: wallet-backdrop-fade 520ms ease-out both;
+  --animate-wallet-dialog: wallet-dialog-enter 360ms ease-out both;
+  --animate-wallet-dialog-exit: wallet-dialog-exit 280ms ease-in both;
+  --animate-wallet-backdrop-exit: wallet-backdrop-exit 300ms ease-in both;
 
   @keyframes card-pop {
     0% {
@@ -35,6 +39,124 @@
     100% {
       opacity: 1;
       transform: translate3d(0, 0, 0) scale(1);
+    }
+  }
+
+  @keyframes wallet-backdrop-fade {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes wallet-dialog-enter {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @keyframes wallet-dialog-exit {
+    from {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: translateY(0.75rem) scale(0.98);
+    }
+  }
+
+  @keyframes wallet-backdrop-exit {
+    from {
+      opacity: 1;
+    }
+    to {
+      opacity: 0;
+    }
+  }
+}
+
+@layer components {
+  .wallet-flip-scene {
+    perspective: 1200px;
+  }
+
+  .wallet-flip-card {
+    transform: translateY(0) rotateY(0deg);
+    transform-style: preserve-3d;
+    transition: transform 760ms cubic-bezier(0.2, 0.78, 0.2, 1);
+  }
+
+  .wallet-flip-card[data-lifted="true"] {
+    transform: translateY(-0.75rem) rotateY(0deg);
+    transition-duration: 300ms;
+  }
+
+  .wallet-flip-card[data-flipped="true"] {
+    transform: translateY(-0.75rem) rotateY(180deg);
+    transition-duration: 740ms;
+  }
+
+  .wallet-flip-card[data-closing="true"] {
+    transition-duration: 260ms;
+  }
+
+  .wallet-flip-face {
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+
+  .wallet-flip-back {
+    transform: rotateY(180deg);
+  }
+
+  .wallet-flip-content {
+    opacity: 0;
+    transition: opacity 280ms ease-out;
+  }
+
+  dialog.wallet-membership-dialog[open] {
+    animation: var(--animate-wallet-dialog);
+  }
+
+  dialog.wallet-membership-dialog[open]::backdrop {
+    animation: var(--animate-wallet-backdrop);
+    backdrop-filter: blur(8px);
+    background: rgb(16 13 10 / 86%);
+  }
+
+  dialog.wallet-membership-dialog[data-closing="true"] {
+    animation: var(--animate-wallet-dialog-exit);
+  }
+
+  dialog.wallet-membership-dialog[data-closing="true"]::backdrop {
+    animation: var(--animate-wallet-backdrop-exit);
+  }
+
+  dialog.wallet-membership-dialog[data-content-visible="true"] .wallet-flip-content {
+    opacity: 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .wallet-flip-card,
+    .wallet-flip-content {
+      transition-duration: 1ms;
+    }
+
+    dialog.wallet-membership-dialog[open],
+    dialog.wallet-membership-dialog[open]::backdrop {
+      animation: none;
+    }
+
+    dialog.wallet-membership-dialog[data-closing="true"] {
+      animation: none;
     }
   }
 }
