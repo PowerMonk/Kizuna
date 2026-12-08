@@ -2,6 +2,7 @@
 import AppLayout from "../layouts/AppLayout.astro";
 import BrandMark from "../components/BrandMark.astro";
 import Icon from "../components/Icon.astro";
+import LandingCardDeck from "../components/LandingCardDeck.astro";
 ---
 
 <AppLayout
@@ -39,13 +40,13 @@ import Icon from "../components/Icon.astro";
           <div class="mt-7 flex flex-col gap-3 sm:flex-row">
             <a
               href="/wallet/"
-              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gold px-5 text-sm font-semibold text-ink transition hover:bg-gold-bright"
+              class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gold px-5 text-sm font-semibold text-ink transition hover:bg-gold-bright"
             >
               Abrir mi cartera <Icon name="arrow-up-right" size={17} />
             </a>
             <a
               href="/negocio/"
-              class="inline-flex min-h-12 items-center justify-center rounded-xl border border-line px-5 text-sm font-medium text-paper-muted transition hover:border-paper-muted/50 hover:text-paper"
+              class="inline-flex min-h-12 items-center justify-center rounded-2xl border border-line px-5 text-sm font-medium text-paper-muted transition hover:border-paper-muted/50 hover:text-paper"
             >
               Tengo un negocio
             </a>
@@ -56,76 +57,7 @@ import Icon from "../components/Icon.astro";
           </div>
         </div>
 
-        <div
-          class="relative mx-auto h-90 w-full max-w-125 sm:h-110"
-          aria-label="Tarjetas de membresía de distintos comercios"
-        >
-          <article class="absolute inset-x-10 top-4 h-56 rotate-6 overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br from-[#e987a7] via-[#efa6bd] to-[#f4c0d0] p-5 text-[#42182d] shadow-2xl shadow-black/30 sm:inset-x-14 sm:h-64">
-            <span class="absolute -right-10 -top-14 size-48 rounded-full bg-white/25"></span>
-            <div class="relative flex items-start justify-between">
-              <div>
-                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#713c53]">
-                  Estudio de uñas
-                </p>
-                <h2 class="mt-1 text-lg font-bold sm:text-xl">Lumi Nails</h2>
-              </div>
-              <span class="grid size-10 place-items-center rounded-full bg-white text-lg text-[#642c47]">
-                ✦
-              </span>
-            </div>
-            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] text-[#713c53]">
-              <span>Miembro</span>
-              <span>09 visitas</span>
-            </div>
-          </article>
-
-          <article class="absolute inset-x-2 top-16 z-10 h-56 -rotate-3 overflow-hidden rounded-3xl border border-white/15 bg-linear-to-br from-[#b82f26] via-[#d94228] to-[#ef602e] p-5 text-white shadow-2xl shadow-black/40 sm:inset-x-5 sm:top-20 sm:h-64">
-            <span class="absolute -right-12 -top-16 size-52 rounded-full bg-[#ff9a45]/25"></span>
-            <div class="relative flex items-start justify-between">
-              <div>
-                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#ffe1cb]">
-                  Restaurante
-                </p>
-                <h2 class="mt-1 text-lg font-bold sm:text-xl">Alitas Fuego</h2>
-              </div>
-              <span class="grid size-10 place-items-center rounded-full bg-[#ffd348] text-xl text-[#722411]">
-                ♨
-              </span>
-            </div>
-            <div class="absolute inset-x-5 bottom-5 flex items-center justify-between text-[9px] font-semibold uppercase tracking-[0.16em] text-[#ffe1cb]">
-              <span>Miembro</span>
-              <span>04 visitas · 6</span>
-            </div>
-          </article>
-
-          <article class="absolute inset-x-7 top-36 z-20 h-56 rotate-2 overflow-hidden rounded-3xl border border-white/10 bg-linear-to-br from-[#12513d] via-[#176448] to-[#0d422f] p-5 text-white shadow-2xl shadow-black/50 sm:inset-x-10 sm:top-44 sm:h-64">
-            <span class="absolute -right-12 -top-16 size-52 rounded-full bg-[#85ff45]/15"></span>
-            <div class="relative flex items-start justify-between">
-              <div>
-                <p class="text-[9px] font-semibold uppercase tracking-[0.2em] text-[#c1e0d1]">
-                  Gimnasio
-                </p>
-                <h2 class="mt-1 text-lg font-bold sm:text-xl">Pulso Gym</h2>
-              </div>
-              <span class="grid size-10 place-items-center rounded-full bg-[#85ff45] text-base text-[#143b2c]">
-                ◆
-              </span>
-            </div>
-            <div class="relative mt-7 flex gap-1.5">
-              {Array.from({ length: 10 }, (_, index) => (
-                <span
-                  class:list={[
-                    "size-3 rounded-full border border-[#85ff45] sm:size-3.5",
-                    index < 7 ? "bg-[#85ff45]" : "bg-transparent",
-                  ]}
-                ></span>
-              ))}
-            </div>
-            <p class="relative mt-2 text-[10px] text-[#c1e0d1]">
-              Te faltan 5 visitas · Smoothie proteico
-            </p>
-          </article>
-        </div>
+        <LandingCardDeck />
       </section>
 
       <section class="border-y border-line bg-panel/70">
