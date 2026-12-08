@@ -3,7 +3,7 @@ import AppLayout from "../../layouts/AppLayout.astro";
 import BrandMark from "../../components/BrandMark.astro";
 import Icon from "../../components/Icon.astro";
 import MemberCode from "../../components/MemberCode.astro";
-import MembershipCard from "../../components/MembershipCard.astro";
+import WalletMembershipList from "../../components/WalletMembershipList.astro";
 import { walletMemberships } from "../../data/mock-data";
 
 const offers = [
@@ -84,9 +84,7 @@ const offerThemes = {
           </div>
           <span class="text-xs text-muted sm:hidden">{walletMemberships.length} activas</span>
         </div>
-        <div class="mt-4 grid gap-4">
-          {walletMemberships.map((membership) => <MembershipCard {...membership} />)}
-        </div>
+        <WalletMembershipList memberships={walletMemberships} />
       </section>
 
       <section id="promociones" class="scroll-mt-24 mt-9">

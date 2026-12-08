@@ -23,7 +23,7 @@ bun run dev
 - Las métricas, promociones, miembros y actividad usan datos locales de demostración. Todavía no hay API ni persistencia.
 - El QR de la cartera codifica `KZ-MEMBER-1042`, que la terminal del equipo reconoce. Antes de registrar transacciones reales, debe reemplazarse por un token opaco emitido por el servidor.
 - El escáner requiere permiso para usar la cámara y un contexto seguro, como localhost o HTTPS.
-- Las páginas se renderizan en el servidor; solo la terminal carga JavaScript para usar la cámara.
+- Las páginas se renderizan en el servidor. La página pública y la cartera cargan módulos pequeños para sus interacciones; la terminal carga su módulo para usar la cámara.
 
 ## Verificaciones
 
