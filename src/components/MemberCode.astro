@@ -1,0 +1,59 @@
+---
+import QRCode from "qrcode";
+
+interface Props {
+  memberId: string;
+}
+
+const { memberId } = Astro.props;
+const qrImage = await QRCode.toDataURL(memberId, {
+  errorCorrectionLevel: "H",
+  margin: 3,
+  width: 336,
+  color: {
+    dark: "#15120f",
+    light: "#ffffff",
+  },
+});
+---
+
+<section id="codigo-cliente" class="rounded-3xl border border-line bg-panel p-4 shadow-xl shadow-black/10 sm:p-5">
+  <div class="flex items-center justify-between gap-3">
+    <div>
+      <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">Tu identificación</p>
+      <h2 class="mt-1 text-sm font-semibold text-paper sm:text-base">Tu código está listo</h2>
+    </div>
+    <span class="rounded-full border border-sage/25 bg-sage/10 px-2.5 py-1 text-[10px] font-medium text-sage">Disponible</span>
+  </div>
+
+  <div class="mt-4 flex flex-col items-center gap-4 rounded-2xl bg-ink p-3 min-[380px]:flex-row sm:p-4">
+    <a href="#codigo-ampliado" class="shrink-0 rounded-xl bg-white p-2 transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" aria-label="Ampliar código QR">
+      <img src={qrImage} alt="Código QR personal de Karol" width="148" height="148" class="size-[132px] rounded-lg sm:size-[148px]" />
+    </a>
+    <div class="min-w-0">
+      <p class="text-xs font-semibold leading-relaxed text-paper">Muéstralo en caja para sumar puntos.</p>
+      <p class="mt-2 text-[10px] leading-relaxed text-muted">Tu código está siempre disponible. Tócalo para ampliarlo.</p>
+      <p class="mt-3 truncate font-mono text-[10px] tracking-[0.16em] text-paper-muted">{memberId}</p>
+    </div>
+  </div>
+</section>
+
+<div id="codigo-ampliado" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-md target:flex" role="dialog" aria-modal="true" aria-label="Código QR ampliado">
+  <a href="#codigo-cliente" class="absolute inset-0" aria-label="Cerrar código ampliado"></a>
+  <section class="relative z-10 w-full max-w-sm rounded-3xl border border-line bg-panel p-5 text-center shadow-2xl sm:p-7">
+    <div class="flex items-start justify-between text-left">
+      <div>
+        <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">Tu identificación</p>
+        <h2 class="mt-1 text-lg font-semibold text-paper">Escanea para encontrarme</h2>
+      </div>
+      <a href="#codigo-cliente" class="grid size-9 place-items-center rounded-full border border-line text-paper-muted transition hover:text-paper" aria-label="Cerrar">
+        <span aria-hidden="true" class="text-xl leading-none">×</span>
+      </a>
+    </div>
+    <div class="mx-auto mt-5 w-fit rounded-2xl bg-white p-3 shadow-xl">
+      <img src={qrImage} alt="Código QR personal ampliado de Karol" width="280" height="280" class="size-64 sm:size-70" />
+    </div>
+    <p class="mt-4 font-mono text-xs tracking-[0.2em] text-paper-muted">{memberId}</p>
+    <p class="mt-2 text-xs text-muted">El equipo confirmará tu nombre antes de continuar.</p>
+  </section>
+</div>

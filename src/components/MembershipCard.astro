@@ -1,0 +1,114 @@
+---
+import Icon from "./Icon.astro";
+
+interface Props {
+  id: string;
+  name: string;
+  category: string;
+  points: number;
+  goal: number;
+  reward: string;
+  memberSince: string;
+  mark: string;
+  theme: "coffee" | "fire" | "barber" | "nails" | "fitness";
+}
+
+const { id, name, category, points, goal, reward, memberSince, mark, theme } = Astro.props;
+const remaining = Math.max(0, goal - points);
+
+const themes = {
+  coffee: {
+    surface: "from-[#80583c] via-[#65442c] to-[#372317]",
+    text: "text-[#fff4e8]",
+    muted: "text-[#f0cba9]",
+    orb: "bg-[#f3c58f]/20",
+    mark: "bg-[#efbb83] text-[#51321e]",
+    stamp: "border-[#efbb83] bg-[#efbb83]",
+    emptyStamp: "border-[#efbb83]/80",
+  },
+  fire: {
+    surface: "from-[#b82f26] via-[#d94228] to-[#ef602e]",
+    text: "text-white",
+    muted: "text-[#ffe1cb]",
+    orb: "bg-[#ff9a45]/25",
+    mark: "bg-[#ffd348] text-[#722411]",
+    stamp: "border-[#ffd348] bg-[#ffd348]",
+    emptyStamp: "border-[#ffd348]/85",
+  },
+  barber: {
+    surface: "from-[#253a66] via-[#1a2c50] to-[#101b34]",
+    text: "text-white",
+    muted: "text-[#c6d0e7]",
+    orb: "bg-[#ffffff]/10",
+    mark: "bg-[#e2b627] text-[#1a1b22]",
+    stamp: "border-[#e2b627] bg-[#e2b627]",
+    emptyStamp: "border-[#e2b627]/80",
+  },
+  nails: {
+    surface: "from-[#e887a6] via-[#efa3bb] to-[#f4bfd0]",
+    text: "text-[#42182d]",
+    muted: "text-[#713c53]",
+    orb: "bg-white/25",
+    mark: "bg-white text-[#642c47]",
+    stamp: "border-white bg-white",
+    emptyStamp: "border-white/80",
+  },
+  fitness: {
+    surface: "from-[#12513d] via-[#176448] to-[#0d422f]",
+    text: "text-white",
+    muted: "text-[#c1e0d1]",
+    orb: "bg-[#85ff45]/15",
+    mark: "bg-[#85ff45] text-[#143b2c]",
+    stamp: "border-[#85ff45] bg-[#85ff45]",
+    emptyStamp: "border-[#85ff45]/85",
+  },
+} as const;
+
+const cardTheme = themes[theme];
+---
+
+<details id={id} class="group block overflow-hidden rounded-[1.65rem] shadow-xl shadow-black/15 transition hover:-translate-y-0.5">
+  <summary class="list-none cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink">
+    <article class:list={["relative isolate aspect-[1.62] min-h-52 overflow-hidden rounded-[1.65rem] bg-gradient-to-br p-5 sm:p-6", cardTheme.surface, cardTheme.text]}>
+      <span class:list={["pointer-events-none absolute -right-12 -top-20 size-56 rounded-full", cardTheme.orb]}></span>
+      <span class:list={["pointer-events-none absolute -right-4 -top-12 size-40 rounded-full border", cardTheme.text, "opacity-10"]}></span>
+      <span class="pointer-events-none absolute bottom-8 right-12 size-20 rounded-full border border-white/10"></span>
+
+      <div class="relative flex items-start justify-between gap-4">
+        <div class="min-w-0">
+          <p class:list={["text-[9px] font-semibold uppercase tracking-[0.2em] opacity-80", cardTheme.muted]}>{category}</p>
+          <h3 class="mt-1 truncate font-display text-xl font-bold tracking-tight sm:text-2xl">{name}</h3>
+        </div>
+        <span class:list={["grid size-11 shrink-0 place-items-center rounded-full text-xl shadow-lg shadow-black/10", cardTheme.mark]} aria-hidden="true">{mark}</span>
+      </div>
+
+      <div class="relative mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2">
+        {Array.from({ length: goal }, (_, index) => (
+          <span class:list={["size-3 rounded-full border sm:size-3.5", index < points ? cardTheme.stamp : cardTheme.emptyStamp]} aria-hidden="true"></span>
+        ))}
+      </div>
+
+      <p class:list={["relative mt-2 max-w-[85%] text-[10px] font-medium leading-relaxed sm:text-xs", cardTheme.muted]}>
+        {remaining === 0 ? "¡Tu recompensa está lista!" : `Te ${remaining === 1 ? "falta 1 visita" : `faltan ${remaining} visitas`} · ${reward}`}
+      </p>
+
+      <div class="absolute inset-x-5 bottom-4 flex items-end justify-between gap-3 text-[9px] font-semibold uppercase tracking-[0.16em] sm:inset-x-6 sm:bottom-5">
+        <span class:list={["opacity-80", cardTheme.muted]}>Miembro</span>
+        <span class="inline-flex items-center gap-2">
+          <span class:list={["opacity-80", cardTheme.muted]}>Desde {memberSince}</span>
+          <Icon name="chevron-down" size={15} class="transition group-open:rotate-180" />
+        </span>
+      </div>
+    </article>
+  </summary>
+
+  <div class="border-x border-b border-line bg-panel px-5 py-4 sm:px-6">
+    <div class="flex items-center justify-between gap-4">
+      <div>
+        <p class="text-[10px] uppercase tracking-[0.16em] text-muted">Tu recompensa</p>
+        <p class="mt-1 text-sm font-semibold text-paper">{reward}</p>
+      </div>
+      <span class="rounded-full border border-line bg-ink px-3 py-1.5 text-xs font-medium text-paper-muted">{points} / {goal} visitas</span>
+    </div>
+  </div>
+</details>

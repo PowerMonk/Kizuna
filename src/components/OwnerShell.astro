@@ -1,0 +1,157 @@
+---
+import AppLayout from "../layouts/AppLayout.astro";
+import BrandMark from "./BrandMark.astro";
+import Icon from "./Icon.astro";
+
+interface Props {
+  active: "overview" | "promotions";
+  title: string;
+  description?: string;
+}
+
+const { active, title, description } = Astro.props;
+
+const navItems = [
+  { label: "Resumen", href: "/negocio/", icon: "grid", key: "overview" },
+  { label: "Promociones", href: "/negocio/promociones/", icon: "gift", key: "promotions" },
+] as const;
+
+const workspaces = [
+  { label: "Terminal de equipo", href: "/staff/", icon: "scan" },
+  { label: "Cartera cliente", href: "/wallet/", icon: "wallet" },
+] as const;
+---
+
+<AppLayout title={title} description={description}>
+  <div class="min-h-screen bg-ink lg:pl-64">
+    <aside class="fixed inset-y-0 left-0 z-30 hidden w-64 flex-col border-r border-line bg-panel px-5 py-6 lg:flex">
+      <BrandMark />
+
+      <div class="mt-10 rounded-2xl border border-line bg-ink/60 p-3">
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 place-items-center rounded-xl bg-gold/15 text-gold-bright">
+            <Icon name="coffee" size={19} />
+          </span>
+          <span class="min-w-0 flex-1">
+            <span class="block truncate text-sm font-semibold text-paper">Café Olmo</span>
+            <span class="mt-0.5 block text-xs text-muted">Panel del negocio</span>
+          </span>
+        </div>
+      </div>
+
+      <p class="mb-3 mt-9 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+        Negocio
+      </p>
+      <nav aria-label="Navegación del negocio" class="space-y-1">
+        {navItems.map((item) => (
+          <a
+            href={item.href}
+            aria-current={active === item.key ? "page" : undefined}
+            class:list={[
+              "flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors",
+              active === item.key
+                ? "bg-gold/10 font-medium text-gold-bright"
+                : "text-paper-muted hover:bg-panel-raised hover:text-paper",
+            ]}
+          >
+            <Icon name={item.icon} size={18} />
+            {item.label}
+            {item.key === "promotions" && (
+              <span class="ml-auto rounded-full bg-gold/15 px-2 py-0.5 text-[10px] text-gold-bright">
+                6
+              </span>
+            )}
+          </a>
+        ))}
+      </nav>
+
+      <p class="mb-3 mt-9 px-3 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted">
+        Experiencias
+      </p>
+      <nav aria-label="Otras experiencias" class="space-y-1">
+        {workspaces.map((item) => (
+          <a
+            href={item.href}
+            class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-paper-muted transition-colors hover:bg-panel-raised hover:text-paper"
+          >
+            <Icon name={item.icon} size={18} />
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="mt-auto rounded-2xl border border-gold/15 bg-gradient-to-br from-gold/10 to-transparent p-4">
+        <span class="grid size-8 place-items-center rounded-full bg-gold/15 text-gold-bright">
+          <Icon name="sparkles" size={16} />
+        </span>
+        <p class="mt-3 text-sm font-medium text-paper">Cada visita cuenta.</p>
+        <p class="mt-1 text-xs leading-relaxed text-muted">
+          Conoce mejor a tus clientes y haz que quieran volver.
+        </p>
+      </div>
+    </aside>
+
+    <div class="min-h-screen">
+      <header class="sticky top-0 z-20 border-b border-line/80 bg-ink/90 px-4 py-3 backdrop-blur-xl sm:px-7 lg:px-10">
+        <div class="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
+          <div class="flex items-center gap-3 lg:hidden">
+            <BrandMark compact />
+            <span class="text-sm font-medium text-paper">Café Olmo</span>
+          </div>
+          <div class="hidden items-center gap-2 text-sm text-muted lg:flex">
+            <span>Negocio</span>
+            <span class="text-line">/</span>
+            <span class="text-paper">{active === "overview" ? "Resumen" : "Promociones"}</span>
+          </div>
+          <div class="ml-auto flex items-center gap-2 sm:gap-3">
+            <span class="hidden items-center gap-2 rounded-full border border-line bg-panel px-3 py-2 text-xs text-paper-muted sm:flex">
+              <Icon name="location" size={15} class="text-gold" />
+              Todas las sucursales
+            </span>
+            <details class="group relative">
+              <summary class="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-panel py-1 pl-1 pr-3 outline-none transition hover:border-gold/30 focus-visible:ring-2 focus-visible:ring-gold">
+                <span class="grid size-8 place-items-center rounded-full bg-gold/20 text-xs font-semibold text-gold-bright">KC</span>
+                <span class="hidden text-xs font-medium text-paper sm:block">Karol Cruz</span>
+                <Icon name="chevron-down" size={14} class="hidden text-muted transition group-open:rotate-180 sm:block" />
+              </summary>
+              <div class="absolute right-0 top-full z-50 mt-2 w-56 rounded-2xl border border-line bg-panel p-2 shadow-2xl shadow-black/40">
+                <div class="border-b border-line px-3 py-2">
+                  <p class="text-xs font-semibold text-paper">Karol Cruz</p>
+                  <p class="mt-1 text-[10px] text-muted">Administradora · Café Olmo</p>
+                </div>
+                <a href="/negocio/" class="mt-1 block rounded-xl px-3 py-2.5 text-xs text-paper-muted transition hover:bg-panel-highlight hover:text-paper">Panel del negocio</a>
+                <a href="/wallet/" class="block rounded-xl px-3 py-2.5 text-xs text-paper-muted transition hover:bg-panel-highlight hover:text-paper">Vista de cartera</a>
+                <a href="/" class="block rounded-xl px-3 py-2.5 text-xs text-paper-muted transition hover:bg-panel-highlight hover:text-paper">Ir a Kizuna</a>
+              </div>
+            </details>
+          </div>
+        </div>
+      </header>
+
+      <main class="mx-auto max-w-[1440px] px-4 pb-28 pt-7 sm:px-7 sm:pt-9 lg:px-10 lg:pb-12">
+        <slot />
+      </main>
+    </div>
+
+    <nav aria-label="Navegación rápida" class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-panel/95 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur-xl lg:hidden">
+      <div class="mx-auto grid max-w-lg grid-cols-4 gap-1">
+        <a href="/negocio/" aria-current={active === "overview" ? "page" : undefined} class:list={["flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px]", active === "overview" ? "text-gold-bright" : "text-muted"]}>
+          <Icon name="grid" size={19} />
+          Resumen
+        </a>
+        <a href="/negocio/promociones/" aria-current={active === "promotions" ? "page" : undefined} class:list={["flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px]", active === "promotions" ? "text-gold-bright" : "text-muted"]}>
+          <Icon name="gift" size={19} />
+          Promos
+        </a>
+        <a href="/staff/" class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] text-muted">
+          <Icon name="scan" size={19} />
+          Equipo
+        </a>
+        <a href="/wallet/" class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] text-muted">
+          <Icon name="wallet" size={19} />
+          Cartera
+        </a>
+      </div>
+    </nav>
+  </div>
+</AppLayout>

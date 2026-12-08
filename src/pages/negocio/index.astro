@@ -1,0 +1,322 @@
+---
+import Icon from "../../components/Icon.astro";
+import MetricCard from "../../components/MetricCard.astro";
+import OwnerShell from "../../components/OwnerShell.astro";
+import PromoCard from "../../components/PromoCard.astro";
+import {
+  frequentCustomers,
+  promotions,
+  recentActivity,
+} from "../../data/mock-data";
+
+const featuredPromotions = promotions
+  .filter((promotion) => promotion.status === "Activa")
+  .slice(0, 3);
+---
+
+<OwnerShell
+  active="overview"
+  title="Resumen · Kizuna"
+  description="Una mirada clara a la actividad y fidelidad de tus clientes."
+>
+  <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+    <div>
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-aqua">
+        Análisis de retención · Café Olmo
+      </p>
+      <h1 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
+        Buenos días, Karol<span class="text-gold">.</span>
+      </h1>
+      <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+        Tu comunidad está creciendo. Aquí tienes lo más importante de este mes.
+      </p>
+    </div>
+    <a
+      href="/negocio/promociones/nueva/"
+      class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-semibold text-ink transition hover:bg-gold-bright"
+    >
+      <Icon name="plus" size={17} />
+      Crear promoción
+    </a>
+  </div>
+
+  <section
+    aria-label="Indicadores del negocio"
+    class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
+  >
+    <MetricCard
+      label="Clientes activos"
+      value="1,284"
+      change="12.8%"
+      caption="vs. mes pasado"
+      icon="users"
+      tone="lavender"
+    />
+    <MetricCard
+      label="Visitas registradas"
+      value="3,608"
+      change="8.4%"
+      caption="vs. mes pasado"
+      icon="trending"
+      tone="aqua"
+    />
+    <MetricCard
+      label="Recompensas canjeadas"
+      value="246"
+      change="5.2%"
+      caption="vs. mes pasado"
+      icon="gift"
+      tone="coral"
+    />
+    <MetricCard
+      label="Clientes que regresan"
+      value="68%"
+      change="2.1%"
+      caption="vs. mes pasado"
+      icon="coffee"
+      tone="mint"
+    />
+  </section>
+
+  <section class="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.8fr)]">
+    <article class="overflow-hidden rounded-2xl border border-line bg-panel p-4 sm:p-6">
+      <div class="flex flex-wrap items-start justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="size-2 rounded-full bg-aqua" />
+            <p class="text-xs font-medium text-paper-muted">
+              Visitas de clientes
+            </p>
+          </div>
+          <div class="mt-3 flex flex-wrap items-baseline gap-2">
+            <p class="font-display text-3xl font-semibold tracking-tight text-paper sm:text-4xl">
+              3,608
+            </p>
+            <span class="inline-flex items-center gap-1 text-xs font-medium text-mint">
+              <Icon name="arrow-up-right" size={14} /> 8.4%
+            </span>
+          </div>
+          <p class="mt-1 text-xs text-muted">
+            Una comunidad que vuelve con más frecuencia
+          </p>
+        </div>
+        <div class="flex rounded-xl border border-line bg-ink p-1 text-[10px] sm:text-xs">
+          <span class="rounded-lg bg-panel-highlight px-3 py-2 font-medium text-paper">
+            30 días
+          </span>
+          <span class="px-3 py-2 text-muted">12 meses</span>
+        </div>
+      </div>
+
+      <div class="mt-6 overflow-hidden">
+        <div class="flex h-44 flex-col justify-between sm:h-52">
+          <div class="flex items-center gap-3 border-b border-dashed border-line pb-2 text-xs text-paper-muted">
+            <span>1,200</span>
+            <span class="h-px flex-1 border-t border-dashed border-line"></span>
+          </div>
+          <div class="flex items-center gap-3 border-b border-dashed border-line pb-2 text-xs text-paper-muted">
+            <span>800</span>
+            <span class="h-px flex-1 border-t border-dashed border-line"></span>
+          </div>
+          <div class="flex items-center gap-3 border-b border-dashed border-line pb-2 text-xs text-paper-muted">
+            <span>400</span>
+            <span class="h-px flex-1 border-t border-dashed border-line"></span>
+          </div>
+          <div class="flex items-center gap-3 text-xs text-paper-muted">
+            <span>0</span>
+            <span class="h-px flex-1 border-t border-dashed border-line"></span>
+          </div>
+        </div>
+        <div class="-mt-44 ml-8 h-44 sm:-mt-52 sm:h-52">
+          <svg
+            class="h-full w-full overflow-visible text-aqua"
+            viewBox="0 0 640 208"
+            preserveAspectRatio="none"
+            role="img"
+            aria-label="Las visitas han crecido de forma sostenida durante los últimos treinta días"
+          >
+            <defs>
+              <linearGradient id="visits-fill" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="currentColor" stop-opacity=".2" />
+                <stop
+                  offset="100%"
+                  stop-color="currentColor"
+                  stop-opacity="0"
+                />
+              </linearGradient>
+            </defs>
+            <path
+              d="M0 174 C36 165 44 156 78 163 S120 151 150 145 S188 153 220 132 S264 143 290 120 S332 127 360 101 S405 113 432 91 S476 100 504 72 S545 81 570 54 S608 53 640 24 V208 H0Z"
+              fill="url(#visits-fill)"
+            />
+            <path
+              d="M0 174 C36 165 44 156 78 163 S120 151 150 145 S188 153 220 132 S264 143 290 120 S332 127 360 101 S405 113 432 91 S476 100 504 72 S545 81 570 54 S608 53 640 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+              vector-effect="non-scaling-stroke"
+            />
+            <circle cx="640" cy="24" r="5" fill="currentColor" />
+          </svg>
+        </div>
+      </div>
+      <div class="ml-8 mt-2 flex justify-between text-[11px] text-paper-muted sm:text-xs">
+        <span>1 jun</span>
+        <span>6 jun</span>
+        <span>12 jun</span>
+        <span>18 jun</span>
+        <span>24 jun</span>
+        <span>30 jun</span>
+      </div>
+    </article>
+
+    <article class="rounded-2xl border border-line bg-panel p-4 sm:p-6">
+      <div class="flex items-start justify-between">
+        <div>
+          <p class="text-xs font-medium text-paper-muted">Tu programa</p>
+          <h2 class="mt-1 text-lg font-semibold text-paper">
+            Café de cada día
+          </h2>
+        </div>
+        <span class="rounded-full border border-sage/20 bg-sage/10 px-2.5 py-1 text-[10px] font-medium text-sage">
+          Activo
+        </span>
+      </div>
+      <p class="mt-1 text-xs text-muted">8 visitas · café de la casa</p>
+
+      <div class="mt-6 flex items-end justify-between gap-4">
+        <div>
+          <p class="font-display text-4xl font-semibold tracking-tight text-aqua">
+            72<span class="text-2xl text-paper-muted">%</span>
+          </p>
+          <p class="mt-1 text-xs text-muted">de miembros activos</p>
+        </div>
+        <span class="grid size-16 place-items-center rounded-2xl border border-aqua/20 bg-aqua/10 text-aqua">
+          <Icon name="coffee" size={27} />
+        </span>
+      </div>
+
+      <div class="mt-5 h-2 overflow-hidden rounded-full bg-ink">
+        <div class="h-full w-[72%] rounded-full bg-linear-to-r from-aqua to-mint"></div>
+      </div>
+      <div class="mt-2 flex justify-between text-[10px] text-muted">
+        <span>1,284 miembros</span>
+        <span>+94 este mes</span>
+      </div>
+
+      <a
+        href="/negocio/promociones/"
+        class="mt-6 flex items-center justify-between border-t border-line pt-4 text-xs font-medium text-paper-muted transition hover:text-gold-bright"
+      >
+        Ver actividad del programa
+        <Icon name="arrow-up-right" size={16} />
+      </a>
+    </article>
+  </section>
+
+  <section class="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.82fr)]">
+    <article class="rounded-2xl border border-line bg-panel p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-muted">Tu comunidad</p>
+          <h2 class="mt-1 text-lg font-semibold text-paper">
+            Clientes frecuentes
+          </h2>
+        </div>
+        <a
+          href="/negocio/promociones/"
+          class="text-xs font-medium text-gold-bright hover:text-gold"
+        >
+          Ver promociones
+        </a>
+      </div>
+
+      <div class="mt-5 divide-y divide-line">
+        {frequentCustomers.map((customer, index) => (
+          <div class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+            <span
+              class:list={[
+                "grid size-10 shrink-0 place-items-center rounded-full text-xs font-semibold",
+                index === 0
+                  ? "bg-lavender/15 text-lavender"
+                  : index === 1
+                    ? "bg-aqua/15 text-aqua"
+                    : "bg-coral/15 text-coral",
+              ]}
+            >
+              {customer.initials}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-sm font-medium text-paper">
+                {customer.name}
+              </p>
+              <p class="mt-0.5 text-xs text-muted">
+                {customer.visits} · próxima recompensa
+              </p>
+            </div>
+            <span class:list={["text-xs font-medium", index === 0 ? "text-lavender" : index === 1 ? "text-aqua" : "text-coral"]}>
+              {customer.progress}
+            </span>
+          </div>
+        ))}
+      </div>
+    </article>
+
+    <article class="rounded-2xl border border-line bg-panel p-4 sm:p-6">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <p class="text-xs text-muted">En tiempo real</p>
+          <h2 class="mt-1 text-lg font-semibold text-paper">
+            Actividad reciente
+          </h2>
+        </div>
+        <span class="inline-flex items-center gap-1.5 rounded-full bg-sage/10 px-2.5 py-1 text-[10px] font-medium text-sage">
+          <span class="size-1.5 rounded-full bg-sage"></span> En marcha
+        </span>
+      </div>
+
+      <div class="mt-5 divide-y divide-line">
+        {recentActivity.slice(0, 3).map((activity) => (
+          <div class="flex items-center gap-3 py-3 first:pt-0 last:pb-0">
+            <span class="grid size-9 shrink-0 place-items-center rounded-full bg-panel-highlight text-[10px] font-semibold text-paper-muted">
+              {activity.initials}
+            </span>
+            <div class="min-w-0 flex-1">
+              <p class="truncate text-xs font-medium text-paper">
+                {activity.name}
+              </p>
+              <p class="mt-0.5 truncate text-[10px] text-muted">
+                {activity.action} · {activity.time}
+              </p>
+            </div>
+            <span class="shrink-0 text-[10px] font-medium text-gold-bright">
+              {activity.points}
+            </span>
+          </div>
+        ))}
+      </div>
+    </article>
+  </section>
+
+  <section class="mt-7">
+    <div class="mb-4 flex items-end justify-between gap-3">
+      <div>
+        <p class="text-xs text-muted">Ideas que conectan</p>
+        <h2 class="mt-1 text-lg font-semibold text-paper sm:text-xl">
+          Tus promociones activas
+        </h2>
+      </div>
+      <a
+        href="/negocio/promociones/"
+        class="inline-flex items-center gap-1 text-xs font-medium text-gold-bright hover:text-gold"
+      >
+        Ver todas <Icon name="arrow-up-right" size={15} />
+      </a>
+    </div>
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      {featuredPromotions.map((promotion) => (
+        <PromoCard promotion={promotion} compact />
+      ))}
+    </div>
+  </section>
+</OwnerShell>

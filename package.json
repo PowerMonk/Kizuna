@@ -1,0 +1,23 @@
+{
+  "name": "kizuna-loyalty-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check"
+  },
+  "dependencies": {
+    "astro": "latest",
+    "qrcode": "latest",
+    "qr-scanner": "latest"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "@tailwindcss/vite": "latest",
+    "@types/qrcode": "^1.5.6",
+    "tailwindcss": "latest",
+    "typescript": "^6.0.0"
+  }
+}

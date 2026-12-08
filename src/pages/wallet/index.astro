@@ -1,0 +1,144 @@
+---
+import AppLayout from "../../layouts/AppLayout.astro";
+import BrandMark from "../../components/BrandMark.astro";
+import Icon from "../../components/Icon.astro";
+import MemberCode from "../../components/MemberCode.astro";
+import MembershipCard from "../../components/MembershipCard.astro";
+import { walletMemberships } from "../../data/mock-data";
+
+const offers = [
+  {
+    title: "Una visita, doble cariño",
+    detail: "Duplica tus puntos en tu próxima visita de lunes a jueves.",
+    place: "Café Olmo",
+    expires: "Hasta el domingo",
+    theme: "coffee",
+    mark: "☕",
+  },
+  {
+    title: "Papas gajo para compartir",
+    detail: "Pide tu platillo favorito y recibe una orden al centro.",
+    place: "Alitas Fuego",
+    expires: "Válida esta semana",
+    theme: "fire",
+    mark: "♨",
+  },
+  {
+    title: "Un detalle para ti",
+    detail: "Diseño sencillo de regalo al reservar tu próxima cita.",
+    place: "Lumi Nails",
+    expires: "Todo junio",
+    theme: "nails",
+    mark: "✦",
+  },
+];
+
+const offerThemes = {
+  coffee: {
+    surface: "from-[#80583c] via-[#65442c] to-[#372317]",
+    text: "text-[#fff4e8]",
+    muted: "text-[#f0cba9]",
+    mark: "bg-[#efbb83] text-[#51321e]",
+  },
+  fire: {
+    surface: "from-[#b82f26] via-[#d94228] to-[#ef602e]",
+    text: "text-white",
+    muted: "text-[#ffe1cb]",
+    mark: "bg-[#ffd348] text-[#722411]",
+  },
+  nails: {
+    surface: "from-[#e887a6] via-[#efa3bb] to-[#f4bfd0]",
+    text: "text-[#42182d]",
+    muted: "text-[#713c53]",
+    mark: "bg-white text-[#642c47]",
+  },
+};
+---
+
+<AppLayout title="Mi cartera · Kizuna" description="Tus membresías, puntos y recompensas favoritas en una sola cartera.">
+  <div id="wallet-home" class="min-h-screen bg-ink pb-24">
+    <header class="border-b border-line/80 bg-ink/90 px-4 py-4 backdrop-blur-xl sm:px-7">
+      <div class="mx-auto flex max-w-3xl items-center justify-between">
+        <BrandMark />
+        <a href="#perfil" aria-label="Ver perfil de Karol" class="grid size-10 place-items-center rounded-full border border-line bg-panel text-xs font-semibold text-paper">KC</a>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-3xl px-4 pb-10 pt-7 sm:px-7 sm:pt-10">
+      <section class="mb-6 flex items-end justify-between gap-4">
+        <div>
+          <p class="text-xs font-medium uppercase tracking-[0.17em] text-gold">Tu cartera</p>
+          <h1 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">Qué gusto verte, Karol<span class="text-gold">.</span></h1>
+          <p class="mt-2 text-sm text-paper-muted">Tus lugares favoritos, todos juntos.</p>
+        </div>
+        <span class="mb-1 hidden rounded-full border border-line px-3 py-1.5 text-xs text-paper-muted sm:inline-flex">{walletMemberships.length} membresías</span>
+      </section>
+
+      <MemberCode memberId="KZ-MEMBER-1042" />
+
+      <section id="mis-membresias" class="scroll-mt-24 mt-8">
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <p class="text-xs text-muted">Con su propio estilo</p>
+            <h2 class="mt-1 text-lg font-semibold text-paper">Mis membresías</h2>
+          </div>
+          <span class="text-xs text-muted sm:hidden">{walletMemberships.length} activas</span>
+        </div>
+        <div class="mt-4 grid gap-4">
+          {walletMemberships.map((membership) => <MembershipCard {...membership} />)}
+        </div>
+      </section>
+
+      <section id="promociones" class="scroll-mt-24 mt-9">
+        <div class="flex items-end justify-between gap-3">
+          <div>
+            <p class="text-xs text-muted">De tus lugares favoritos</p>
+            <h2 class="mt-1 text-lg font-semibold text-paper">Promociones para ti</h2>
+          </div>
+          <span class="inline-flex items-center gap-1 text-xs text-paper-muted"><Icon name="location" size={14} /> Centro</span>
+        </div>
+        <div class="mt-4 grid gap-3 sm:grid-cols-2">
+          {offers.map((offer) => {
+            const theme = offerThemes[offer.theme as keyof typeof offerThemes];
+            return (
+              <article class:list={["relative isolate overflow-hidden rounded-3xl border border-white/10 bg-gradient-to-br p-4 shadow-lg shadow-black/15", theme.surface, theme.text]}>
+                <span class="pointer-events-none absolute -right-10 -top-14 size-40 rounded-full bg-white/10"></span>
+                <div class="relative flex items-start justify-between gap-3">
+                  <div>
+                    <p class:list={["text-[9px] font-semibold uppercase tracking-[0.18em]", theme.muted]}>{offer.place}</p>
+                    <h3 class="mt-2 text-sm font-bold leading-snug">{offer.title}</h3>
+                  </div>
+                  <span class:list={["grid size-10 shrink-0 place-items-center rounded-full text-lg", theme.mark]} aria-hidden="true">{offer.mark}</span>
+                </div>
+                <p class:list={["relative mt-2 text-xs leading-relaxed", theme.muted]}>{offer.detail}</p>
+                <div class="relative mt-4 flex items-center justify-between gap-3 border-t border-white/20 pt-3">
+                  <span class="text-[10px] font-medium">{offer.expires}</span>
+                  <span class="grid size-7 place-items-center rounded-full border border-white/25"><Icon name="arrow-up-right" size={14} /></span>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </section>
+
+      <section id="perfil" class="mt-9 rounded-2xl border border-line bg-panel p-4">
+        <div class="flex items-center gap-3">
+          <span class="grid size-10 place-items-center rounded-full bg-paper/10 text-xs font-semibold text-paper">KC</span>
+          <div class="flex-1">
+            <p class="text-sm font-medium text-paper">Karol Cruz</p>
+            <p class="mt-0.5 text-xs text-muted">Tu cuenta personal de Kizuna</p>
+          </div>
+          <a href="/" aria-label="Volver al inicio de Kizuna" class="grid size-9 place-items-center rounded-full border border-line text-paper-muted transition hover:text-paper"><Icon name="arrow-up-right" size={16} /></a>
+        </div>
+      </section>
+    </main>
+
+    <nav aria-label="Navegación de la cartera" class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-panel/95 px-2 pb-[max(env(safe-area-inset-bottom),0.5rem)] pt-2 backdrop-blur-xl">
+      <div class="mx-auto grid max-w-sm grid-cols-3 gap-1">
+        <a href="#mis-membresias" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] text-paper"><Icon name="wallet" size={19} />Cartera</a>
+        <a href="#promociones" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] text-muted"><Icon name="gift" size={19} />Promociones</a>
+        <a href="#perfil" class="flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] text-muted"><Icon name="users" size={19} />Perfil</a>
+      </div>
+    </nav>
+  </div>
+</AppLayout>

@@ -1,0 +1,133 @@
+---
+import Icon from "../../../components/Icon.astro";
+import OwnerShell from "../../../components/OwnerShell.astro";
+import PromoCard from "../../../components/PromoCard.astro";
+import { promotions } from "../../../data/mock-data";
+
+const activePromotions = promotions.filter((promotion) => promotion.status === "Activa");
+const scheduledPromotions = promotions.filter((promotion) => promotion.status === "Programada");
+const draftPromotions = promotions.filter((promotion) => promotion.status === "Borrador");
+---
+
+<OwnerShell active="promotions" title="Promociones · Kizuna" description="Crea relaciones más cercanas con promociones simples para tus clientes.">
+  <div class="flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
+    <div>
+      <p class="text-xs font-medium uppercase tracking-[0.18em] text-gold">Conecta con intención</p>
+      <h1 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">
+        Promociones<span class="text-gold">.</span>
+      </h1>
+      <p class="mt-2 max-w-xl text-sm leading-relaxed text-muted">
+        Pequeños gestos para que tus clientes tengan una buena razón para volver.
+      </p>
+    </div>
+    <a href="/negocio/promociones/nueva/" class="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-gold px-4 text-sm font-semibold text-ink transition hover:bg-gold-bright">
+      <Icon name="plus" size={17} />
+      Crear promoción
+    </a>
+  </div>
+
+  <section aria-label="Resumen de promociones" class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
+    <article class="rounded-2xl border border-line bg-panel p-4 sm:p-5">
+      <p class="text-xs text-muted">Promociones activas</p>
+      <p class="mt-3 font-display text-3xl font-semibold text-paper">{activePromotions.length}</p>
+      <p class="mt-1 text-[10px] text-sage">Llegando a tus clientes</p>
+    </article>
+    <article class="rounded-2xl border border-line bg-panel p-4 sm:p-5">
+      <p class="text-xs text-muted">Canjes este mes</p>
+      <p class="mt-3 font-display text-3xl font-semibold text-paper">128</p>
+      <p class="mt-1 text-[10px] text-sage">+14% vs. mes pasado</p>
+    </article>
+    <article class="rounded-2xl border border-line bg-panel p-4 sm:p-5">
+      <p class="text-xs text-muted">Clientes alcanzados</p>
+      <p class="mt-3 font-display text-3xl font-semibold text-paper">596</p>
+      <p class="mt-1 text-[10px] text-paper-muted">En los últimos 30 días</p>
+    </article>
+    <article class="col-span-2 rounded-2xl border border-gold/20 bg-gradient-to-br from-gold/10 to-panel p-4 sm:p-5 lg:col-span-1">
+      <div class="flex items-center gap-2 text-gold-bright">
+        <Icon name="sparkles" size={17} />
+        <p class="text-xs font-medium">Una idea para hoy</p>
+      </div>
+      <p class="mt-3 text-sm font-medium leading-relaxed text-paper">Premia a quienes aún están a una visita de su recompensa.</p>
+      <a href="#ideas" class="mt-3 inline-flex items-center gap-1 text-xs font-medium text-gold-bright hover:text-gold">
+        Ver ideas <Icon name="arrow-up-right" size={14} />
+      </a>
+    </article>
+  </section>
+
+  <nav aria-label="Secciones de promociones" class="mt-7 flex gap-2 overflow-x-auto pb-2 text-xs [scrollbar-width:none]">
+    <a href="#activas" class="shrink-0 rounded-full border border-gold/25 bg-gold/10 px-4 py-2 font-medium text-gold-bright">Activas <span class="ml-1 text-gold/70">{activePromotions.length}</span></a>
+    <a href="#programadas" class="shrink-0 rounded-full border border-line bg-panel px-4 py-2 text-paper-muted transition hover:border-gold/20 hover:text-paper">Programadas <span class="ml-1 text-muted">{scheduledPromotions.length}</span></a>
+    <a href="#borradores" class="shrink-0 rounded-full border border-line bg-panel px-4 py-2 text-paper-muted transition hover:border-gold/20 hover:text-paper">Borradores <span class="ml-1 text-muted">{draftPromotions.length}</span></a>
+  </nav>
+
+  <section id="activas" class="scroll-mt-24 mt-5">
+    <div class="mb-3 flex items-end justify-between gap-3">
+      <div>
+        <h2 class="text-base font-semibold text-paper">En marcha</h2>
+        <p class="mt-1 text-xs text-muted">Promociones visibles para tus clientes ahora mismo.</p>
+      </div>
+      <span class="text-xs text-muted">{activePromotions.length} activas</span>
+    </div>
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      {activePromotions.map((promotion) => <PromoCard promotion={promotion} />)}
+    </div>
+  </section>
+
+  <section id="programadas" class="scroll-mt-24 mt-8">
+    <div class="mb-3 flex items-end justify-between gap-3">
+      <div>
+        <h2 class="text-base font-semibold text-paper">Próximamente</h2>
+        <p class="mt-1 text-xs text-muted">Listas para activarse en el momento indicado.</p>
+      </div>
+      <span class="text-xs text-muted">{scheduledPromotions.length} programada</span>
+    </div>
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      {scheduledPromotions.map((promotion) => <PromoCard promotion={promotion} />)}
+    </div>
+  </section>
+
+  <section id="borradores" class="scroll-mt-24 mt-8">
+    <div class="mb-3 flex items-end justify-between gap-3">
+      <div>
+        <h2 class="text-base font-semibold text-paper">Tus ideas guardadas</h2>
+        <p class="mt-1 text-xs text-muted">Borradores para retomar cuando quieras.</p>
+      </div>
+      <span class="text-xs text-muted">{draftPromotions.length} borrador</span>
+    </div>
+    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+      {draftPromotions.map((promotion) => <PromoCard promotion={promotion} />)}
+    </div>
+  </section>
+
+  <section id="ideas" class="scroll-mt-24 mt-9 overflow-hidden rounded-3xl border border-gold/15 bg-gradient-to-br from-panel-highlight via-panel to-panel p-5 sm:p-7">
+    <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+      <div class="max-w-lg">
+        <span class="inline-flex items-center gap-2 rounded-full border border-gold/20 bg-gold/10 px-3 py-1.5 text-[10px] font-medium uppercase tracking-[0.14em] text-gold-bright">
+          <Icon name="sparkles" size={14} /> Inspiración Kizuna
+        </span>
+        <h2 class="mt-4 font-display text-xl font-semibold text-paper sm:text-2xl">Haz que volver se sienta especial.</h2>
+        <p class="mt-2 text-sm leading-relaxed text-muted">Prueba ideas sencillas para recompensar la constancia, recuperar una visita o celebrar un momento.</p>
+      </div>
+      <div class="grid flex-1 gap-2 sm:grid-cols-3">
+        <article class="rounded-2xl border border-line bg-ink/60 p-4">
+          <span class="text-xs text-gold-bright">01 · Constancia</span>
+          <p class="mt-3 text-sm font-medium text-paper">Doble puntos</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">En tus horas más tranquilas.</p>
+          <a href="/negocio/promociones/nueva/" class="mt-3 inline-flex items-center gap-1 text-[10px] font-medium text-gold-bright">Usar idea <Icon name="arrow-up-right" size={13} /></a>
+        </article>
+        <article class="rounded-2xl border border-line bg-ink/60 p-4">
+          <span class="text-xs text-sage">02 · Regreso</span>
+          <p class="mt-3 text-sm font-medium text-paper">Te extrañamos</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Un detalle para quien vuelve.</p>
+          <a href="/negocio/promociones/nueva/" class="mt-3 inline-flex items-center gap-1 text-[10px] font-medium text-gold-bright">Usar idea <Icon name="arrow-up-right" size={13} /></a>
+        </article>
+        <article class="rounded-2xl border border-line bg-ink/60 p-4">
+          <span class="text-xs text-rust">03 · Celebración</span>
+          <p class="mt-3 text-sm font-medium text-paper">Un regalo personal</p>
+          <p class="mt-1 text-xs leading-relaxed text-muted">Cumpleaños y momentos especiales.</p>
+          <a href="/negocio/promociones/nueva/" class="mt-3 inline-flex items-center gap-1 text-[10px] font-medium text-gold-bright">Usar idea <Icon name="arrow-up-right" size={13} /></a>
+        </article>
+      </div>
+    </div>
+  </section>
+</OwnerShell>
