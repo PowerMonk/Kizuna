@@ -1,4 +1,6 @@
 ---
+import type { WalletOffer } from "../data/mock-data";
+
 interface Props {
   id: string;
   name: string;
@@ -10,6 +12,7 @@ interface Props {
   mark: string;
   theme: "coffee" | "fire" | "barber" | "nails" | "fitness";
   stackIndex: number;
+  offers: WalletOffer[];
 }
 
 const {
@@ -23,6 +26,7 @@ const {
   mark,
   theme,
   stackIndex,
+  offers,
 } = Astro.props;
 
 const remaining = Math.max(0, goal - points);
@@ -93,34 +97,86 @@ const cardTheme = themes[theme];
   data-membership-member-since={memberSince}
   data-membership-mark={mark}
   data-membership-theme={theme}
+  data-membership-offers={JSON.stringify(offers)}
   class:list={[
     "relative block w-full rounded-[1.65rem] p-0 text-left outline-none transition-transform duration-300 ease-out focus-visible:ring-2 focus-visible:ring-gold focus-visible:ring-offset-2 focus-visible:ring-offset-ink motion-safe:md:hover:-translate-y-2 motion-reduce:transition-none",
     stackSpacing,
   ]}
 >
-  <article class:list={["relative isolate aspect-[1.62] min-h-52 overflow-hidden rounded-[1.65rem] bg-gradient-to-br p-5 shadow-xl shadow-black/20 sm:p-6", cardTheme.surface, cardTheme.text]}>
-    <span class:list={["pointer-events-none absolute -right-12 -top-20 size-56 rounded-full", cardTheme.orb]}></span>
-    <span class:list={["pointer-events-none absolute -right-4 -top-12 size-40 rounded-full border opacity-10", cardTheme.text]}></span>
+  <article
+    class:list={[
+      "relative isolate aspect-[1.62] min-h-52 overflow-hidden rounded-[1.65rem] bg-linear-to-br p-5 shadow-xl shadow-black/20 sm:p-6",
+      cardTheme.surface,
+      cardTheme.text,
+    ]}
+  >
+    <span
+      class:list={[
+        "pointer-events-none absolute -right-12 -top-20 size-56 rounded-full",
+        cardTheme.orb,
+      ]}
+    ></span>
+    <span
+      class:list={[
+        "pointer-events-none absolute -right-4 -top-12 size-40 rounded-full border opacity-10",
+        cardTheme.text,
+      ]}
+    ></span>
     <span class="pointer-events-none absolute bottom-8 right-12 size-20 rounded-full border border-white/10"></span>
 
     <div class="relative flex items-start justify-between gap-4">
       <div class="min-w-0">
-        <p class:list={["text-[9px] font-semibold uppercase tracking-[0.2em] opacity-80", cardTheme.muted]}>{category}</p>
-        <h3 class="mt-1 truncate font-display text-xl font-bold tracking-tight sm:text-2xl">{name}</h3>
+        <p
+          class:list={[
+            "text-[9px] font-semibold uppercase tracking-[0.2em] opacity-80",
+            cardTheme.muted,
+          ]}
+        >
+          {category}
+        </p>
+        <h3 class="mt-1 truncate font-display text-xl font-bold tracking-tight sm:text-2xl">
+          {name}
+        </h3>
       </div>
-      <span class:list={["grid size-11 shrink-0 place-items-center rounded-full text-xl shadow-lg shadow-black/10", cardTheme.mark]} aria-hidden="true">{mark}</span>
+      <span
+        class:list={[
+          "grid size-11 shrink-0 place-items-center rounded-full text-xl shadow-lg shadow-black/10",
+          cardTheme.mark,
+        ]}
+        aria-hidden="true"
+      >
+        {mark}
+      </span>
     </div>
 
-    <div class="relative mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2" aria-hidden="true">
+    <div
+      class="relative mt-5 flex flex-wrap gap-1.5 sm:mt-6 sm:gap-2"
+      aria-hidden="true"
+    >
       {Array.from({ length: goal }, (_, index) => (
-        <span class:list={["size-3 rounded-full border sm:size-3.5", index < points ? cardTheme.stamp : cardTheme.emptyStamp]}></span>
+        <span
+          class:list={[
+            "size-3 rounded-full border sm:size-3.5",
+            index < points ? cardTheme.stamp : cardTheme.emptyStamp,
+          ]}
+        ></span>
       ))}
     </div>
 
-    <p class:list={["absolute inset-x-5 bottom-4 flex items-center justify-between gap-3 text-[9px] font-semibold uppercase tracking-[0.16em] sm:inset-x-6 sm:bottom-5", cardTheme.muted]}>
+    <p
+      class:list={[
+        "absolute inset-x-5 bottom-4 flex items-center justify-between gap-3 text-[9px] font-semibold uppercase tracking-[0.16em] sm:inset-x-6 sm:bottom-5",
+        cardTheme.muted,
+      ]}
+    >
       <span class="opacity-80">Miembro</span>
       <span class="opacity-80">Desde {memberSince}</span>
     </p>
-    <span class="sr-only">{points} de {goal} visitas. {remaining === 0 ? "Recompensa lista." : `${remaining} visitas para ${reward}.`}</span>
+    <span class="sr-only">
+      {points} de {goal} visitas.{" "}
+      {remaining === 0
+        ? "Recompensa lista."
+        : `${remaining} visitas para ${reward}.`}
+    </span>
   </article>
 </button>

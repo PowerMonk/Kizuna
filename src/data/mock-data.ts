@@ -118,3 +118,27 @@ export const walletMemberships: WalletMembership[] = [
   { id: "lumi", name: "Lumi Nails", category: "Estudio de uñas", points: 9, goal: 10, reward: "Diseño en 2 uñas", memberSince: "08/25", mark: "✦", theme: "nails" },
   { id: "pulso", name: "Pulso Gym", category: "Gimnasio", points: 12, goal: 20, reward: "Smoothie proteico", memberSince: "01/25", mark: "◆", theme: "fitness" },
 ];
+
+export interface WalletOffer {
+  id: string;
+  businessId: WalletMembership["id"];
+  businessName: string;
+  title: string;
+  detail: string;
+  expires: string;
+  mark: string;
+  theme: WalletMembership["theme"];
+}
+
+export const walletOffers: WalletOffer[] = [
+  { id: "olmo-doble-puntos", businessId: "olmo", businessName: "Café Olmo", title: "Una visita, doble cariño", detail: "Duplica tus puntos en tu próxima visita de lunes a jueves.", expires: "Hasta el domingo", mark: "☕", theme: "coffee" },
+  { id: "olmo-pan-dulce", businessId: "olmo", businessName: "Café Olmo", title: "Pan dulce de cortesía", detail: "Acompaña tu bebida favorita con algo recién horneado.", expires: "Por la tarde", mark: "☕", theme: "coffee" },
+  { id: "alitas-papas", businessId: "alitas", businessName: "Alitas Fuego", title: "Papas gajo para compartir", detail: "Pide tu platillo favorito y recibe una orden al centro.", expires: "Esta semana", mark: "♨", theme: "fire" },
+  { id: "alitas-combo", businessId: "alitas", businessName: "Alitas Fuego", title: "Puntos al doble", detail: "Suma el doble en cualquier combo para compartir.", expires: "Hasta el domingo", mark: "♨", theme: "fire" },
+  { id: "norte-perfilado", businessId: "norte", businessName: "Barbería Norte", title: "Perfilado por nuestra cuenta", detail: "Un detalle extra al reservar tu corte clásico.", expires: "Todo junio", mark: "✂", theme: "barber" },
+  { id: "norte-doble-visita", businessId: "norte", businessName: "Barbería Norte", title: "Doble sello el jueves", detail: "Avanza más rápido en tu próxima visita entre semana.", expires: "Jueves", mark: "✂", theme: "barber" },
+  { id: "lumi-diseno", businessId: "lumi", businessName: "Lumi Nails", title: "Un detalle para ti", detail: "Diseño sencillo de regalo al reservar tu próxima cita.", expires: "Todo junio", mark: "✦", theme: "nails" },
+  { id: "lumi-puntos", businessId: "lumi", businessName: "Lumi Nails", title: "Doble brillo", detail: "Recibe puntos dobles en tu próxima manicura.", expires: "Quedan 8 días", mark: "✦", theme: "nails" },
+  { id: "pulso-smoothie", businessId: "pulso", businessName: "Pulso Gym", title: "Recarga después de entrenar", detail: "Un smoothie proteico al completar tu rutina.", expires: "Esta semana", mark: "◆", theme: "fitness" },
+  { id: "pulso-invitado", businessId: "pulso", businessName: "Pulso Gym", title: "Entrena acompañado", detail: "Invita a alguien y ambos suman puntos extra.", expires: "Todo junio", mark: "◆", theme: "fitness" },
+];
