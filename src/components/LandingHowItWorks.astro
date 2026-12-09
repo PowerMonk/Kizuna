@@ -1,0 +1,179 @@
+---
+import QRCode from "qrcode";
+import Icon from "./Icon.astro";
+
+const scanCode = await QRCode.toDataURL("KZ-MEMBER-1042", {
+  errorCorrectionLevel: "H",
+  margin: 2,
+  width: 176,
+  color: { dark: "#15120f", light: "#ffffff" },
+});
+
+const stamps = Array.from({ length: 10 }, (_, index) => index < 6);
+
+const cardBase =
+  "group relative overflow-hidden rounded-3xl border border-white/[0.08] bg-[#1c1916] p-5 transition duration-300 ease-out sm:p-6 motion-safe:hover:-translate-y-1 motion-safe:hover:scale-[1.01] motion-safe:hover:border-[#e39b4b]/35 motion-safe:hover:shadow-xl motion-reduce:transition-none";
+---
+
+<section id="como-funciona" class="relative isolate overflow-hidden bg-[#141210] py-14 sm:py-20 lg:py-24">
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-[#e39b4b]/[0.07] via-transparent to-transparent"></div>
+
+  <div class="relative mx-auto max-w-7xl px-4 sm:px-7 lg:px-10">
+    <header class="max-w-3xl">
+      <span class="inline-flex items-center gap-2 rounded-full border border-[#e39b4b]/25 bg-[#e39b4b]/[0.07] px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-[#e9ad67]">
+        <span aria-hidden="true">⚡</span>
+        Cómo funciona
+      </span>
+      <h2 class="mt-5 font-display text-3xl font-semibold leading-tight tracking-[-0.035em] text-paper sm:text-4xl lg:text-5xl">
+        Todo lo que necesitas,<br class="hidden sm:block" /> sin complicaciones.
+      </h2>
+      <p class="mt-4 max-w-2xl text-sm leading-7 text-paper-muted sm:text-base">
+        Una experiencia fluida para clientes y comercios, diseñada para que vuelvas siempre.
+      </p>
+    </header>
+
+    <div class="mt-8 grid grid-cols-1 gap-4 md:grid-cols-3 md:grid-rows-[minmax(17rem,1fr)_minmax(17rem,1fr)] md:gap-5">
+      <article class:list={[cardBase, "min-h-[34rem] md:row-span-2"]}>
+        <div class="relative z-10">
+          <span class="inline-flex rounded-full border border-[#67c7d4]/20 bg-[#67c7d4]/[0.08] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#8dd8e1]">
+            Cero fricción
+          </span>
+          <h3 class="mt-4 max-w-sm text-xl font-semibold leading-snug text-paper sm:text-2xl">
+            Escanea y suma en 2 segundos
+          </h3>
+          <p class="mt-2 max-w-md text-xs leading-relaxed text-paper-muted sm:text-sm">
+            Sin descargar apps. Abres tu cámara, escaneas el QR en caja y tu visita se registra al instante. Así de fácil.
+          </p>
+        </div>
+
+        <div class="relative mt-6 flex flex-1 flex-col items-center justify-end">
+          <div class="relative w-48 rounded-[2.35rem] border border-white/15 bg-[#0c1015] p-2 shadow-2xl shadow-black/35 transition-transform duration-300 motion-safe:group-hover:-translate-y-1 sm:w-52">
+            <div class="overflow-hidden rounded-[1.9rem] bg-[#171b20] px-3 pb-4 pt-3">
+              <div class="flex items-center justify-between px-1 text-[9px] font-semibold text-paper-muted">
+                <span>9:41</span>
+                <span>●●● ▰</span>
+              </div>
+              <div class="mt-4 text-center">
+                <p class="text-[10px] font-medium text-paper">Escanea tu visita</p>
+                <p class="mt-1 text-[8px] text-muted">Enfoca el código del comercio</p>
+              </div>
+              <div class="relative mx-auto mt-3 w-fit rounded-xl bg-white p-2">
+                <img src={scanCode} alt="Código QR de demostración" width="132" height="132" class="size-28 rounded-md" />
+                <span class="pointer-events-none absolute inset-2 rounded-md border border-[#e39b4b]/20"></span>
+                <span class="pointer-events-none absolute inset-x-2 top-1/2 h-px bg-[#e39b4b]/80 shadow-[0_0_10px_2px_rgba(227,155,75,0.35)]"></span>
+                <span class="pointer-events-none absolute left-1 top-1 size-4 rounded-tl-md border-l-2 border-t-2 border-[#e39b4b]"></span>
+                <span class="pointer-events-none absolute right-1 top-1 size-4 rounded-tr-md border-r-2 border-t-2 border-[#e39b4b]"></span>
+                <span class="pointer-events-none absolute bottom-1 left-1 size-4 rounded-bl-md border-b-2 border-l-2 border-[#e39b4b]"></span>
+                <span class="pointer-events-none absolute bottom-1 right-1 size-4 rounded-br-md border-b-2 border-r-2 border-[#e39b4b]"></span>
+              </div>
+              <div class="mt-3 rounded-xl border border-white/[0.08] bg-black/20 px-2.5 py-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex gap-1">
+                    {stamps.map((filled) => (
+                      <span class:list={["size-2 rounded-full border border-[#e39b4b]", filled ? "bg-[#e39b4b]" : "bg-transparent"]}></span>
+                    ))}
+                  </div>
+                  <span class="rounded-full bg-[#e39b4b]/15 px-1.5 py-0.5 text-[8px] font-semibold text-[#f0bb7a]">+1</span>
+                </div>
+                <p class="mt-1.5 text-center text-[8px] text-paper-muted">Visita registrada</p>
+              </div>
+            </div>
+          </div>
+          <div class="mt-4 flex items-center gap-2 text-[10px] text-paper-muted">
+            <span class="size-1.5 rounded-full bg-[#67c7d4]"></span>
+            Tu cámara. Un escaneo. Listo.
+          </div>
+        </div>
+      </article>
+
+      <article class:list={[cardBase, "min-h-[19rem] md:col-span-2"]}>
+        <div class="grid h-full items-center gap-4 sm:grid-cols-[0.9fr_1.1fr] sm:gap-2">
+          <div class="relative z-10">
+            <span class="inline-flex rounded-full border border-[#a58be0]/25 bg-[#a58be0]/[0.08] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#c2b1f3]">
+              100% personalizado
+            </span>
+            <h3 class="mt-4 text-xl font-semibold leading-snug text-paper sm:text-2xl">
+              Cada negocio a su manera
+            </h3>
+            <p class="mt-2 max-w-sm text-xs leading-relaxed text-paper-muted sm:text-sm">
+              Tarjetas digitales con el logo, colores y personalidad de cada comercio que te encanta.
+            </p>
+          </div>
+
+          <div class="relative mx-auto h-48 w-full max-w-sm transition-transform duration-300 group-hover:-translate-y-1 sm:h-56" aria-label="Ejemplos de comercios con estilos diferentes">
+            <article class="absolute left-[8%] top-7 w-[53%] rotate-[-12deg] rounded-2xl border border-white/15 bg-gradient-to-br from-[#315f91] to-[#253651] p-3 text-white shadow-xl shadow-black/25 transition-transform duration-500 group-hover:-translate-y-1 sm:p-4">
+              <p class="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#c5ddf3]">Mercado</p>
+              <h4 class="mt-1 text-sm font-bold sm:text-base">Marea</h4>
+              <div class="mt-4 flex gap-1"><span class="size-2 rounded-full bg-[#85c5ef]"></span><span class="size-2 rounded-full bg-[#85c5ef]"></span><span class="size-2 rounded-full border border-[#85c5ef]"></span></div>
+            </article>
+            <article class="absolute left-[28%] top-2 z-10 w-[53%] rotate-[5deg] rounded-2xl border border-white/20 bg-gradient-to-br from-[#ded1ba] to-[#b4a58c] p-3 text-[#382f27] shadow-xl shadow-black/25 transition-transform duration-500 group-hover:-translate-y-2 sm:p-4">
+              <p class="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#72634f]">Panadería</p>
+              <h4 class="mt-1 text-sm font-bold sm:text-base">Bruma</h4>
+              <div class="mt-4 flex gap-1"><span class="size-2 rounded-full bg-[#866e54]"></span><span class="size-2 rounded-full bg-[#866e54]"></span><span class="size-2 rounded-full border border-[#866e54]"></span></div>
+            </article>
+            <article class="absolute left-[47%] top-14 z-20 w-[49%] rotate-[11deg] rounded-2xl border border-white/15 bg-gradient-to-br from-[#7459a6] to-[#433662] p-3 text-white shadow-xl shadow-black/30 transition-transform duration-500 group-hover:-translate-y-1 sm:p-4">
+              <p class="text-[8px] font-semibold uppercase tracking-[0.16em] text-[#d3c4f6]">Librería</p>
+              <h4 class="mt-1 text-sm font-bold sm:text-base">Nube</h4>
+              <div class="mt-4 flex gap-1"><span class="size-2 rounded-full bg-[#c4aef3]"></span><span class="size-2 rounded-full border border-[#c4aef3]"></span><span class="size-2 rounded-full border border-[#c4aef3]"></span></div>
+            </article>
+          </div>
+        </div>
+      </article>
+
+      <article class:list={[cardBase, "min-h-[17rem]"]}>
+        <span class="inline-flex rounded-full border border-[#7f9ee0]/25 bg-[#7f9ee0]/[0.08] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#a6bbf2]">
+          Recompensas
+        </span>
+        <h3 class="mt-4 text-lg font-semibold leading-snug text-paper sm:text-xl">
+          Recompensas transparentes
+        </h3>
+        <p class="mt-2 text-xs leading-relaxed text-paper-muted">
+          Sabes siempre cuántos puntos llevas y qué estás por ganar. Sin sorpresas ni letra pequeña.
+        </p>
+
+        <div class="mt-5 rounded-2xl border border-white/[0.08] bg-[#13171d] p-3.5 transition-transform duration-300 group-hover:-translate-y-1">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex gap-1.5">
+              {Array.from({ length: 8 }, (_, index) => (
+              <span class:list={["size-2.5 rounded-full border border-[#7f9ee0]", index < 6 ? "bg-[#7f9ee0]" : "bg-transparent"]}></span>
+              ))}
+            </div>
+            <span class="grid size-9 place-items-center rounded-xl bg-[#7f9ee0]/10 text-[#a6bbf2] transition-transform duration-300 group-hover:scale-105">
+              <Icon name="gift" size={18} />
+            </span>
+          </div>
+          <p class="mt-3 text-[9px] font-medium uppercase tracking-[0.12em] text-[#b8c5db]">Siguiente premio</p>
+          <p class="mt-1 text-xs font-semibold text-paper">Desayuno gratis en tu 8.ª visita</p>
+        </div>
+      </article>
+
+      <article class:list={[cardBase, "min-h-[17rem]"]}>
+        <span class="inline-flex rounded-full border border-[#74b5a7]/25 bg-[#74b5a7]/[0.08] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-[0.15em] text-[#8acbbc]">
+          Acceso rápido
+        </span>
+        <h3 class="mt-4 text-lg font-semibold leading-snug text-paper sm:text-xl">
+          Siempre a la mano
+        </h3>
+        <p class="mt-2 text-xs leading-relaxed text-paper-muted">
+          Guárdalo en la pantalla de inicio de tu celular. Accede en un toque sin recordar contraseñas.
+        </p>
+
+        <div class="relative mt-5 flex min-h-24 items-center justify-center overflow-hidden rounded-2xl border border-white/[0.08] bg-[#12171c] p-3">
+          <div class="absolute -right-7 -top-8 size-28 rounded-full bg-[#74b5a7]/10 blur-2xl"></div>
+          <div class="relative w-full max-w-64 rounded-xl border border-white/10 bg-[#1c2229] p-3 shadow-lg shadow-black/20 transition-transform duration-300 group-hover:-translate-y-1">
+            <div class="flex items-center gap-2.5">
+              <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-[#74b5a7]/15 text-[#8acbbc]">
+                <Icon name="wallet" size={16} />
+              </span>
+              <div class="min-w-0 flex-1">
+                <p class="truncate text-[10px] font-semibold text-paper">¡Listo para usar! ✨</p>
+                <p class="mt-0.5 text-[9px] text-paper-muted">Tu cartera está a un toque</p>
+              </div>
+              <span class="text-[8px] text-muted">ahora</span>
+            </div>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
