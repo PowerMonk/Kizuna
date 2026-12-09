@@ -8,7 +8,7 @@ export interface Promotion {
   ends: string;
   redemptions: number;
   reach: number;
-  accent: "gold" | "sage" | "rust" | "cream";
+  accent: "ocean" | "mint" | "coral" | "lavender" | "gold" | "plum";
 }
 
 export const promotions: Promotion[] = [
@@ -22,7 +22,7 @@ export const promotions: Promotion[] = [
     ends: "En 5 días",
     redemptions: 38,
     reach: 216,
-    accent: "gold",
+    accent: "ocean",
   },
   {
     id: "vuelve-por-cafe",
@@ -34,7 +34,7 @@ export const promotions: Promotion[] = [
     ends: "En 11 días",
     redemptions: 21,
     reach: 148,
-    accent: "sage",
+    accent: "mint",
   },
   {
     id: "primera-recompensa",
@@ -46,7 +46,7 @@ export const promotions: Promotion[] = [
     ends: "En 18 días",
     redemptions: 52,
     reach: 190,
-    accent: "rust",
+    accent: "coral",
   },
   {
     id: "hora-dorada",
@@ -58,7 +58,7 @@ export const promotions: Promotion[] = [
     ends: "30 jun",
     redemptions: 0,
     reach: 0,
-    accent: "cream",
+    accent: "lavender",
   },
   {
     id: "cumpleanos",
@@ -82,7 +82,7 @@ export const promotions: Promotion[] = [
     ends: "Sin fecha",
     redemptions: 0,
     reach: 0,
-    accent: "sage",
+    accent: "plum",
   },
 ];
 

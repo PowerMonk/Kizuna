@@ -10,10 +10,42 @@ interface Props {
 const { promotion, compact = false } = Astro.props;
 
 const accents = {
-  gold: "border-gold/20 from-gold/15 via-gold/5 to-transparent text-gold-bright",
-  sage: "border-sage/20 from-sage/15 via-sage/5 to-transparent text-sage",
-  rust: "border-rust/20 from-rust/15 via-rust/5 to-transparent text-rust",
-  cream: "border-paper-muted/15 from-paper-muted/10 via-paper-muted/5 to-transparent text-paper-muted",
+  ocean: {
+    surface: "border-[#75cbed]/40 from-[#277da8] via-[#1f536f] to-[#202a30]",
+    tone: "text-[#b8ebff]",
+    icon: "bg-[#75cbed]/20",
+    glow: "bg-[#75cbed]/30",
+  },
+  mint: {
+    surface: "border-[#78d9b2]/40 from-[#2f906c] via-[#256448] to-[#223329]",
+    tone: "text-[#b5f2d4]",
+    icon: "bg-[#78d9b2]/20",
+    glow: "bg-[#78d9b2]/25",
+  },
+  coral: {
+    surface: "border-[#ff9a7e]/40 from-[#c95742] via-[#7b3d34] to-[#332422]",
+    tone: "text-[#ffd0c0]",
+    icon: "bg-[#ff9a7e]/20",
+    glow: "bg-[#ff9a7e]/25",
+  },
+  lavender: {
+    surface: "border-[#b49cff]/40 from-[#7b65be] via-[#504275] to-[#2b2737]",
+    tone: "text-[#e0d5ff]",
+    icon: "bg-[#b49cff]/20",
+    glow: "bg-[#b49cff]/25",
+  },
+  gold: {
+    surface: "border-[#f0c16f]/40 from-[#b47a34] via-[#73532d] to-[#342c20]",
+    tone: "text-[#ffe0a6]",
+    icon: "bg-[#f0c16f]/20",
+    glow: "bg-[#f0c16f]/25",
+  },
+  plum: {
+    surface: "border-[#e28ed0]/40 from-[#a64f8b] via-[#653f65] to-[#332436]",
+    tone: "text-[#ffc7ed]",
+    icon: "bg-[#e28ed0]/20",
+    glow: "bg-[#e28ed0]/25",
+  },
 };
 
 const statusClass = {
@@ -21,14 +53,18 @@ const statusClass = {
   Programada: "bg-gold/10 text-gold-bright",
   Borrador: "bg-paper-muted/10 text-paper-muted",
 };
+
+const accent = accents[promotion.accent];
 ---
 
 <article class:list={[
-  "group rounded-2xl border bg-gradient-to-br from-20% to-panel p-4 transition duration-200 hover:-translate-y-0.5 hover:border-gold/30 sm:p-5",
-  accents[promotion.accent],
+  "group relative isolate overflow-hidden rounded-2xl border bg-gradient-to-br p-4 shadow-lg shadow-black/10 transition duration-300 hover:-translate-y-1 hover:border-current/50 hover:shadow-xl sm:p-5",
+  accent.surface,
+  accent.tone,
 ]}>
-  <div class="flex items-start justify-between gap-3">
-    <span class="grid size-10 place-items-center rounded-xl border border-current/15 bg-ink/30">
+  <span class:list={["pointer-events-none absolute -right-10 -top-14 size-40 rounded-full blur-2xl", accent.glow]}></span>
+  <div class="relative flex items-start justify-between gap-3">
+    <span class:list={["grid size-10 place-items-center rounded-xl border border-white/15", accent.icon, accent.tone]}>
       <Icon name="gift" size={19} />
     </span>
     <span class:list={["rounded-full px-2.5 py-1 text-[10px] font-medium", statusClass[promotion.status]]}>
@@ -36,13 +72,13 @@ const statusClass = {
     </span>
   </div>
 
-  <div class="mt-5">
+  <div class="relative mt-5">
     <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-muted">{promotion.audience}</p>
     <h3 class="mt-2 text-base font-semibold leading-snug text-paper sm:text-lg">{promotion.title}</h3>
     <p class="mt-2 text-xs leading-relaxed text-paper-muted sm:text-sm">{promotion.description}</p>
   </div>
 
-  <div class="mt-5 flex items-center justify-between gap-3 border-t border-line/80 pt-4">
+  <div class="relative mt-5 flex items-center justify-between gap-3 border-t border-white/10 pt-4">
     <div>
       <p class="text-[10px] text-muted">Canjes</p>
       <p class="mt-1 text-sm font-semibold text-paper">{promotion.redemptions}</p>
