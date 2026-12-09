@@ -1,0 +1,46 @@
+---
+import BrandMark from "./BrandMark.astro";
+
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/[0.08] bg-[#100f0d]">
+  <div class="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-7 sm:py-12 md:grid-cols-[1.5fr_repeat(3,minmax(0,1fr))] lg:px-10">
+    <div class="max-w-sm">
+      <BrandMark />
+      <p class="mt-4 text-sm leading-relaxed text-paper-muted">
+        El programa de fidelidad para los negocios de tu ciudad. Hecho para volver a los lugares que se sienten como tuyos.
+      </p>
+    </div>
+
+    <nav aria-label="Enlaces para clientes">
+      <h2 class="text-xs font-semibold text-paper">Para ti</h2>
+      <ul class="mt-4 space-y-3 text-xs text-muted">
+        <li><a href="/wallet/" class="transition hover:text-paper">Abrir cartera</a></li>
+        <li><a href="#como-funciona" class="transition hover:text-paper">Cómo funciona</a></li>
+      </ul>
+    </nav>
+
+    <nav aria-label="Enlaces para negocios">
+      <h2 class="text-xs font-semibold text-paper">Para negocios</h2>
+      <ul class="mt-4 space-y-3 text-xs text-muted">
+        <li><a href="/negocio/" class="transition hover:text-paper">Panel del negocio</a></li>
+        <li><a href="/negocio/promociones/" class="transition hover:text-paper">Promociones</a></li>
+        <li><a href="/staff/" class="transition hover:text-paper">Terminal de equipo</a></li>
+      </ul>
+    </nav>
+
+    <div>
+      <h2 class="text-xs font-semibold text-paper">Contacto</h2>
+      <a href="mailto:hola@kizuna.app" class="mt-4 inline-flex text-xs text-muted transition hover:text-paper">hola@kizuna.app</a>
+      <p class="mt-3 text-xs text-muted">Hecho para el comercio local.</p>
+    </div>
+  </div>
+
+  <div class="border-t border-white/[0.06]">
+    <div class="mx-auto flex max-w-7xl flex-col gap-2 px-4 py-4 text-[10px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-7 lg:px-10">
+      <p>© {year} Kizuna. Todos los derechos reservados.</p>
+      <p>Diseñado para volver.</p>
+    </div>
+  </div>
+</footer>

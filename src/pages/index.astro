@@ -3,6 +3,8 @@ import AppLayout from "../layouts/AppLayout.astro";
 import BrandMark from "../components/BrandMark.astro";
 import Icon from "../components/Icon.astro";
 import LandingCardDeck from "../components/LandingCardDeck.astro";
+import LandingHowItWorks from "../components/LandingHowItWorks.astro";
+import LandingFooter from "../components/LandingFooter.astro";
 ---
 
 <AppLayout
@@ -60,53 +62,9 @@ import LandingCardDeck from "../components/LandingCardDeck.astro";
         <LandingCardDeck />
       </section>
 
-      <section class="border-y border-line bg-panel/70">
-        <div class="mx-auto grid max-w-7xl gap-5 px-4 py-8 sm:grid-cols-3 sm:px-7 sm:py-10 lg:px-10">
-          <article class="flex gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-aqua/10 text-aqua">
-              <Icon name="wallet" size={19} />
-            </span>
-            <div>
-              <h2 class="text-sm font-semibold text-paper">Todo en un lugar</h2>
-              <p class="mt-1 text-xs leading-relaxed text-paper-muted">
-                Una cartera digital para los comercios que ya forman parte de tu
-                vida.
-              </p>
-            </div>
-          </article>
-          <article class="flex gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-lavender/10 text-lavender">
-              <Icon name="gift" size={19} />
-            </span>
-            <div>
-              <h2 class="text-sm font-semibold text-paper">
-                Cada negocio, a su manera
-              </h2>
-              <p class="mt-1 text-xs leading-relaxed text-paper-muted">
-                Tarjetas con los colores y estilo de tus lugares favoritos.
-              </p>
-            </div>
-          </article>
-          <article class="flex gap-3">
-            <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-coral/10 text-coral">
-              <Icon name="scan" size={19} />
-            </span>
-            <div>
-              <h2 class="text-sm font-semibold text-paper">
-                Listo cuando lo necesitas
-              </h2>
-              <p class="mt-1 text-xs leading-relaxed text-paper-muted">
-                Abre tu código desde el celular y suma tu próxima visita.
-              </p>
-            </div>
-          </article>
-        </div>
-      </section>
+      <LandingHowItWorks />
     </main>
 
-    <footer class="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-6 text-xs text-muted sm:flex-row sm:items-center sm:justify-between sm:px-7 lg:px-10">
-      <BrandMark />
-      <p>Hecho para volver a los lugares que se sienten como tuyos.</p>
-    </footer>
+    <LandingFooter />
   </div>
 </AppLayout>
