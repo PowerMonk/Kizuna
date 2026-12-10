@@ -1,0 +1,397 @@
+---
+import BrandMark from "./BrandMark.astro";
+import Icon from "./Icon.astro";
+
+const steps = [
+  "Tu negocio",
+  "Estilo de marca",
+  "Programa de lealtad",
+  "Primera recompensa",
+  "Primera promoción",
+  "Acceso del equipo",
+  "Revisión final",
+];
+---
+
+<div data-onboarding-app class="min-h-screen bg-ink">
+  <header class="border-b border-line/80 px-4 py-4 sm:px-7 lg:px-10">
+    <div class="mx-auto flex max-w-7xl items-center justify-between gap-4">
+      <BrandMark />
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span class="hidden rounded-full border border-aqua/20 bg-aqua/5 px-3 py-1.5 text-[10px] font-medium text-aqua sm:inline-flex">
+          Configuración de demostración
+        </span>
+        <button data-reset-demo type="button" class="min-h-10 rounded-xl border border-line px-3 text-xs font-medium text-paper-muted transition hover:border-gold/30 hover:text-paper sm:px-4">
+          Reiniciar demo
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto grid max-w-7xl gap-6 px-4 py-6 sm:px-7 sm:py-9 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-10 lg:px-10 lg:py-12">
+    <aside class="rounded-3xl border border-line bg-panel p-5 sm:p-6 lg:sticky lg:top-8 lg:h-fit">
+      <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">Primeros pasos</p>
+      <h1 class="mt-3 font-display text-2xl font-semibold leading-tight tracking-tight text-paper">Tu negocio empieza aquí.</h1>
+      <p class="mt-2 text-xs leading-relaxed text-paper-muted">Prepara una experiencia sencilla para que tus clientes quieran volver.</p>
+
+      <div class="mt-6 flex items-center justify-between text-[10px] text-paper-muted">
+        <span data-step-count>Paso 1 de 7</span>
+        <span data-progress-percent>14%</span>
+      </div>
+      <progress data-step-progress class="mt-2 h-1.5 w-full accent-gold" max="7" value="1" aria-label="Avance de configuración"></progress>
+
+      <ol class="mt-6 space-y-2">
+        {steps.map((step, index) => (
+          <li data-step-indicator data-step-number={index + 1} data-state="upcoming" class="flex items-center gap-3 rounded-xl px-2.5 py-2 text-xs text-muted transition-colors data-[state=current]:bg-gold/[0.06] data-[state=current]:text-paper data-[state=done]:text-mint">
+            <span data-step-marker data-state="upcoming" class="grid size-7 shrink-0 place-items-center rounded-full border border-line bg-ink text-[10px] font-semibold text-muted data-[state=current]:border-gold/40 data-[state=current]:bg-gold/10 data-[state=current]:text-gold-bright data-[state=done]:border-mint/30 data-[state=done]:bg-mint/10 data-[state=done]:text-mint">{index + 1}</span>
+            <span>{step}</span>
+          </li>
+        ))}
+      </ol>
+
+      <div class="mt-7 rounded-2xl border border-aqua/15 bg-aqua/[0.04] p-3.5">
+        <div class="flex items-center gap-2 text-aqua">
+          <Icon name="shield" size={16} />
+          <p class="text-[10px] font-semibold">Tus datos, a tu ritmo</p>
+        </div>
+        <p data-save-status class="mt-2 text-[10px] leading-relaxed text-paper-muted">El avance se guarda solo en este navegador. Aún no se crea un negocio real.</p>
+      </div>
+    </aside>
+
+    <section class="min-w-0">
+      <form data-onboarding-wizard novalidate class="rounded-3xl border border-line bg-panel p-4 shadow-2xl shadow-black/10 sm:p-7 lg:p-8">
+        <div data-step-panel="1">
+          <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-aqua">Paso 1 · Perfil</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">Cuéntanos sobre tu negocio</h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">Empezamos con lo esencial. Siempre podrás ajustar estos datos después.</p>
+
+          <div class="mt-7 grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="business-name" class="text-xs font-semibold text-paper">Nombre del negocio <span class="text-coral">*</span></label>
+              <input data-field="businessName" id="business-name" name="business-name" type="text" autocomplete="organization" placeholder="Ej. Café Olmo" class="mt-2 min-h-12 w-full rounded-xl border border-line bg-ink px-4 text-sm text-paper placeholder:text-muted focus:border-aqua/60 focus:outline-none focus:ring-2 focus:ring-aqua/10" />
+            </div>
+            <div>
+              <label for="business-category" class="text-xs font-semibold text-paper">Tipo de negocio <span class="text-coral">*</span></label>
+              <select data-field="businessCategory" id="business-category" name="business-category" class="mt-2 min-h-12 w-full rounded-xl border border-line bg-ink px-4 text-sm text-paper focus:border-aqua/60 focus:outline-none focus:ring-2 focus:ring-aqua/10">
+                <option value="">Selecciona una categoría</option>
+                <option value="cafeteria">Cafetería</option>
+                <option value="restaurante">Restaurante</option>
+                <option value="barberia">Barbería</option>
+                <option value="belleza">Belleza y bienestar</option>
+                <option value="comercio">Comercio local</option>
+                <option value="servicios">Otro servicio</option>
+              </select>
+            </div>
+            <div>
+              <label for="location-name" class="text-xs font-semibold text-paper">Sucursal principal <span class="text-muted">· opcional</span></label>
+              <input data-field="locationName" id="location-name" name="location-name" type="text" placeholder="Sucursal principal" class="mt-2 min-h-12 w-full rounded-xl border border-line bg-ink px-4 text-sm text-paper placeholder:text-muted focus:border-aqua/60 focus:outline-none focus:ring-2 focus:ring-aqua/10" />
+            </div>
+          </div>
+          <p class="mt-3 text-[10px] text-muted">Puedes agregar más sucursales cuando quieras.</p>
+        </div>
+
+        <div data-step-panel="2" hidden>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-lavender">Paso 2 · Identidad</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">Dale tu estilo a la tarjeta</h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">Elige una base para empezar. Puedes personalizar los colores y sumar tu logotipo ahora o después.</p>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+            <button data-theme-choice="cobalto" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-3 text-left transition hover:border-aqua/40 aria-pressed:border-gold/60 aria-pressed:ring-2 aria-pressed:ring-gold/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua">
+              <span class="block h-16 rounded-xl bg-gradient-to-br from-[#315f91] via-[#244a72] to-[#182b43]"></span>
+              <span class="mt-3 block text-xs font-semibold text-paper">Cobalto</span>
+              <span class="mt-1 block text-[10px] text-muted">Azul profundo y cielo</span>
+            </button>
+            <button data-theme-choice="bosque" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-3 text-left transition hover:border-mint/40 aria-pressed:border-gold/60 aria-pressed:ring-2 aria-pressed:ring-gold/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+              <span class="block h-16 rounded-xl bg-gradient-to-br from-[#34765f] via-[#245b4d] to-[#18382f]"></span>
+              <span class="mt-3 block text-xs font-semibold text-paper">Bosque</span>
+              <span class="mt-1 block text-[10px] text-muted">Verde hoja y jade</span>
+            </button>
+            <button data-theme-choice="lavanda" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-3 text-left transition hover:border-lavender/40 aria-pressed:border-gold/60 aria-pressed:ring-2 aria-pressed:ring-gold/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender">
+              <span class="block h-16 rounded-xl bg-gradient-to-br from-[#8066b0] via-[#5e4d8c] to-[#342d50]"></span>
+              <span class="mt-3 block text-xs font-semibold text-paper">Lavanda</span>
+              <span class="mt-1 block text-[10px] text-muted">Violeta y malva</span>
+            </button>
+            <button data-theme-choice="arcilla" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-3 text-left transition hover:border-coral/40 aria-pressed:border-gold/60 aria-pressed:ring-2 aria-pressed:ring-gold/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral">
+              <span class="block h-16 rounded-xl bg-gradient-to-br from-[#b46a4f] via-[#86533f] to-[#49372f]"></span>
+              <span class="mt-3 block text-xs font-semibold text-paper">Arcilla</span>
+              <span class="mt-1 block text-[10px] text-muted">Terracota y arena</span>
+            </button>
+          </div>
+
+          <div class="mt-6 grid gap-5 lg:grid-cols-[1fr_0.85fr]">
+            <div>
+              <p class="text-xs font-semibold text-paper">Personaliza el acento</p>
+              <p class="mt-1 text-[10px] text-muted">Elige un color que destaque en tus puntos y recompensas.</p>
+              <div class="mt-3 flex flex-wrap gap-2">
+                <button data-accent-choice="ambar" type="button" aria-label="Acento ámbar" aria-pressed="false" class="grid size-10 place-items-center rounded-full border-2 border-transparent bg-[#e39b4b] ring-offset-2 ring-offset-panel transition aria-pressed:ring-2 aria-pressed:ring-[#e39b4b]"></button>
+                <button data-accent-choice="cielo" type="button" aria-label="Acento cielo" aria-pressed="false" class="grid size-10 place-items-center rounded-full border-2 border-transparent bg-[#64b9dc] ring-offset-2 ring-offset-panel transition aria-pressed:ring-2 aria-pressed:ring-[#64b9dc]"></button>
+                <button data-accent-choice="violeta" type="button" aria-label="Acento violeta" aria-pressed="false" class="grid size-10 place-items-center rounded-full border-2 border-transparent bg-[#a58be0] ring-offset-2 ring-offset-panel transition aria-pressed:ring-2 aria-pressed:ring-[#a58be0]"></button>
+                <button data-accent-choice="menta" type="button" aria-label="Acento menta" aria-pressed="false" class="grid size-10 place-items-center rounded-full border-2 border-transparent bg-[#78c7a6] ring-offset-2 ring-offset-panel transition aria-pressed:ring-2 aria-pressed:ring-[#78c7a6]"></button>
+              </div>
+
+              <div class="mt-6">
+                <label for="business-logo" class="text-xs font-semibold text-paper">Logotipo <span class="text-muted">· opcional</span></label>
+                <div class="mt-2 flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-line bg-ink/60 p-3">
+                  <span class="grid size-10 place-items-center rounded-xl border border-line bg-panel text-paper-muted"><Icon name="plus" size={18} /></span>
+                  <div class="min-w-0 flex-1">
+                    <label for="business-logo" class="cursor-pointer text-xs font-medium text-paper hover:text-lavender">Elegir archivo</label>
+                    <p data-logo-name class="mt-1 truncate text-[10px] text-muted">Puedes agregarlo después.</p>
+                  </div>
+                  <input data-logo-input id="business-logo" type="file" accept="image/*" class="sr-only" />
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-line bg-ink p-4">
+              <p class="text-[9px] font-semibold uppercase tracking-[0.16em] text-muted">Vista previa</p>
+              <div data-theme-empty class="mt-3 grid min-h-40 place-items-center rounded-2xl border border-dashed border-line bg-panel px-5 text-center">
+                <p class="max-w-48 text-xs leading-relaxed text-muted">Elige un tema para ver cómo lucirá tu tarjeta.</p>
+              </div>
+              <article data-theme-preview hidden class="relative mt-3 overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-[#315f91] via-[#244a72] to-[#182b43] p-4 text-white">
+                <span data-preview-orb class="pointer-events-none absolute -right-7 -top-10 size-28 rounded-full"></span>
+                <div class="relative flex items-start justify-between gap-3">
+                  <div>
+                    <p data-preview-category class="text-[9px] font-semibold uppercase tracking-[0.16em] text-white/70">Cafetería</p>
+                    <p data-preview-business class="mt-1 truncate text-base font-bold text-white">Tu negocio</p>
+                  </div>
+                  <span data-preview-mark class="grid size-9 place-items-center rounded-full bg-white/15 text-sm font-bold text-white">K</span>
+                </div>
+                <div class="relative mt-5 flex items-center justify-between">
+                  <div class="flex gap-1.5"><span class="size-2.5 rounded-full bg-white"></span><span class="size-2.5 rounded-full bg-white"></span><span class="size-2.5 rounded-full border border-white/70"></span><span class="size-2.5 rounded-full border border-white/70"></span></div>
+                  <span data-preview-accent class="rounded-full bg-[#e39b4b] px-2 py-1 text-[8px] font-semibold text-[#17120d]">Puntos</span>
+                </div>
+              </article>
+              <p class="mt-3 text-[10px] leading-relaxed text-muted">En esta demo se recuerda el nombre del archivo; la carga real del logotipo se conectará después.</p>
+            </div>
+          </div>
+        </div>
+
+        <div data-step-panel="3" hidden>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-aqua">Paso 3 · Lealtad</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">¿Cómo ganan puntos tus clientes?</h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">Elige la mecánica que mejor se adapta a la forma de comprar en tu negocio.</p>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-2">
+            <button data-loyalty-choice="visits" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-4 text-left transition hover:border-aqua/40 aria-pressed:border-aqua/60 aria-pressed:bg-aqua/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua">
+              <span class="grid size-10 place-items-center rounded-xl bg-aqua/10 text-aqua"><Icon name="scan" size={19} /></span>
+              <span class="mt-4 block text-sm font-semibold text-paper">Por visitas</span>
+              <span class="mt-1 block text-xs leading-relaxed text-paper-muted">Cada compra o servicio suma una visita.</span>
+            </button>
+            <button data-loyalty-choice="spending" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-4 text-left transition hover:border-lavender/40 aria-pressed:border-lavender/60 aria-pressed:bg-lavender/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender">
+              <span class="grid size-10 place-items-center rounded-xl bg-lavender/10 text-lavender"><Icon name="trending" size={19} /></span>
+              <span class="mt-4 block text-sm font-semibold text-paper">Por gasto</span>
+              <span class="mt-1 block text-xs leading-relaxed text-paper-muted">El total pagado se convierte en puntos.</span>
+            </button>
+          </div>
+
+          <div data-loyalty-fields="visits" hidden class="mt-5 rounded-2xl border border-aqua/20 bg-aqua/[0.04] p-4 sm:p-5">
+            <label for="visits-goal" class="text-xs font-semibold text-paper">Visitas para conseguir una recompensa</label>
+            <div class="mt-2 flex max-w-sm items-center gap-3">
+              <input data-field="visitsGoal" id="visits-goal" type="number" min="2" max="100" placeholder="8" class="min-h-12 w-28 rounded-xl border border-line bg-ink px-3 text-center font-mono text-lg font-semibold text-paper focus:border-aqua focus:outline-none focus:ring-2 focus:ring-aqua/15" />
+              <span class="text-xs text-paper-muted">visitas elegibles</span>
+            </div>
+            <p class="mt-2 text-[10px] leading-relaxed text-muted">Una compra elegible suma una visita; no depende del número de artículos.</p>
+          </div>
+
+          <div data-loyalty-fields="spending" hidden class="mt-5 rounded-2xl border border-lavender/20 bg-lavender/[0.04] p-4 sm:p-5">
+            <p class="text-xs font-semibold text-paper">Define la conversión a puntos</p>
+            <div class="mt-3 grid gap-3 sm:grid-cols-[1fr_auto_1fr] sm:items-end">
+              <div>
+                <label for="spend-threshold" class="text-[10px] text-paper-muted">Total pagado</label>
+                <div class="mt-1 flex items-center rounded-xl border border-line bg-ink px-3 focus-within:border-lavender/60">
+                  <span class="text-sm text-muted">$</span>
+                  <input data-field="spendThreshold" id="spend-threshold" type="number" min="1" placeholder="100" class="min-h-11 w-full bg-transparent px-2 text-sm font-semibold text-paper outline-none" />
+                  <span class="text-[10px] text-muted">MXN</span>
+                </div>
+              </div>
+              <span class="hidden pb-3 text-sm font-semibold text-lavender sm:block">→</span>
+              <div>
+                <label for="spend-points" class="text-[10px] text-paper-muted">Puntos que se otorgan</label>
+                <input data-field="spendPoints" id="spend-points" type="number" min="1" placeholder="10" class="mt-1 min-h-11 w-full rounded-xl border border-line bg-ink px-3 text-sm font-semibold text-paper focus:border-lavender/60 focus:outline-none focus:ring-2 focus:ring-lavender/15" />
+              </div>
+            </div>
+            <p class="mt-3 text-[10px] leading-relaxed text-muted">Se toma el total final pagado, con propina incluida, como indicaste.</p>
+          </div>
+        </div>
+
+        <div data-step-panel="4" hidden>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-coral">Paso 4 · Recompensa</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">¿Qué van a ganar?</h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">Una recompensa clara hace que el siguiente regreso tenga sentido.</p>
+
+          <div class="mt-6 grid gap-5 sm:grid-cols-2">
+            <div class="sm:col-span-2">
+              <label for="reward-name" class="text-xs font-semibold text-paper">Nombre de la recompensa <span class="text-coral">*</span></label>
+              <input data-field="rewardName" id="reward-name" type="text" placeholder="Ej. Café de la casa gratis" class="mt-2 min-h-12 w-full rounded-xl border border-line bg-ink px-4 text-sm text-paper placeholder:text-muted focus:border-coral/60 focus:outline-none focus:ring-2 focus:ring-coral/10" />
+            </div>
+            <div class="sm:col-span-2">
+              <label for="reward-description" class="text-xs font-semibold text-paper">Describe el premio <span class="text-muted">· opcional</span></label>
+              <textarea data-field="rewardDescription" id="reward-description" rows="3" placeholder="Cuéntale al cliente qué incluye…" class="mt-2 w-full resize-y rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-relaxed text-paper placeholder:text-muted focus:border-coral/60 focus:outline-none focus:ring-2 focus:ring-coral/10"></textarea>
+            </div>
+            <div data-reward-cost-field class="sm:col-span-2" hidden>
+              <label for="reward-points" class="text-xs font-semibold text-paper">Puntos necesarios para canjearla <span class="text-coral">*</span></label>
+              <input data-field="rewardPoints" id="reward-points" type="number" min="1" placeholder="100" class="mt-2 min-h-12 w-full max-w-sm rounded-xl border border-line bg-ink px-4 font-mono text-sm text-paper placeholder:text-muted focus:border-coral/60 focus:outline-none focus:ring-2 focus:ring-coral/10" />
+            </div>
+            <div data-reward-visits-note class="sm:col-span-2 rounded-xl border border-aqua/15 bg-aqua/[0.04] p-3 text-xs leading-relaxed text-paper-muted">
+              Con tu programa por visitas, el premio se desbloquea al completar <strong data-reward-visits-summary class="text-aqua">las visitas que elijas</strong>.
+            </div>
+          </div>
+        </div>
+
+        <div data-step-panel="5" hidden>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-lavender">Paso 5 · Promoción</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">Lanza tu primera promoción</h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">Prepara una invitación sencilla para que tus clientes empiecen a participar.</p>
+
+          <div class="mt-6 grid gap-3 sm:grid-cols-3">
+            <button data-promo-template="bienvenida" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-3 text-left transition hover:border-aqua/35 aria-pressed:border-aqua/55 aria-pressed:bg-aqua/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-aqua">
+              <span class="grid size-9 place-items-center rounded-xl bg-aqua/10 text-aqua"><Icon name="sparkles" size={17} /></span>
+              <span class="mt-3 block text-xs font-semibold text-paper">Bienvenida</span>
+              <span class="mt-1 block text-[10px] leading-relaxed text-muted">Un detalle para quien se une.</span>
+            </button>
+            <button data-promo-template="doble" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-3 text-left transition hover:border-lavender/35 aria-pressed:border-lavender/55 aria-pressed:bg-lavender/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-lavender">
+              <span class="grid size-9 place-items-center rounded-xl bg-lavender/10 text-lavender"><Icon name="trending" size={17} /></span>
+              <span class="mt-3 block text-xs font-semibold text-paper">Puntos dobles</span>
+              <span class="mt-1 block text-[10px] leading-relaxed text-muted">Un impulso para volver pronto.</span>
+            </button>
+            <button data-promo-template="regreso" type="button" aria-pressed="false" class="rounded-2xl border border-line bg-ink p-3 text-left transition hover:border-coral/35 aria-pressed:border-coral/55 aria-pressed:bg-coral/[0.05] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-coral">
+              <span class="grid size-9 place-items-center rounded-xl bg-coral/10 text-coral"><Icon name="gift" size={17} /></span>
+              <span class="mt-3 block text-xs font-semibold text-paper">Te extrañamos</span>
+              <span class="mt-1 block text-[10px] leading-relaxed text-muted">Una razón para regresar.</span>
+            </button>
+          </div>
+
+          <div class="mt-6 grid gap-5">
+            <div>
+              <label for="promo-title" class="text-xs font-semibold text-paper">Nombre de la promoción <span class="text-coral">*</span></label>
+              <input data-field="promoTitle" id="promo-title" type="text" placeholder="Ej. Una visita, doble cariño" class="mt-2 min-h-12 w-full rounded-xl border border-line bg-ink px-4 text-sm text-paper placeholder:text-muted focus:border-lavender/60 focus:outline-none focus:ring-2 focus:ring-lavender/10" />
+            </div>
+            <div>
+              <label for="promo-description" class="text-xs font-semibold text-paper">¿Qué recibe el cliente? <span class="text-coral">*</span></label>
+              <textarea data-field="promoDescription" id="promo-description" rows="3" placeholder="Describe el beneficio en una frase clara…" class="mt-2 w-full resize-y rounded-xl border border-line bg-ink px-4 py-3 text-sm leading-relaxed text-paper placeholder:text-muted focus:border-lavender/60 focus:outline-none focus:ring-2 focus:ring-lavender/10"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div data-step-panel="6" hidden>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-mint">Paso 6 · Equipo</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">Deja lista la caja</h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">Al activar tu negocio, tu cuenta de propietario podrá escanear códigos desde la terminal.</p>
+
+          <div class="mt-6 flex items-start gap-4 rounded-2xl border border-mint/20 bg-mint/[0.05] p-4 sm:p-5">
+            <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-mint/10 text-mint"><Icon name="scan" size={21} /></span>
+            <div>
+              <p class="text-sm font-semibold text-paper">Tú serás la primera persona que puede escanear</p>
+              <p class="mt-1 text-xs leading-relaxed text-paper-muted">El acceso de propietario incluye registrar visitas y confirmar recompensas. Puedes invitar al equipo ahora o después.</p>
+            </div>
+            <span class="ml-auto shrink-0 rounded-full bg-mint/10 px-2.5 py-1 text-[9px] font-semibold text-mint">Incluido</span>
+          </div>
+
+          <div class="mt-6">
+            <label for="staff-email" class="text-xs font-semibold text-paper">Invitar a alguien del equipo <span class="text-muted">· opcional</span></label>
+            <input data-field="staffEmail" id="staff-email" type="email" autocomplete="email" placeholder="persona@negocio.com" class="mt-2 min-h-12 w-full rounded-xl border border-line bg-ink px-4 text-sm text-paper placeholder:text-muted focus:border-mint/60 focus:outline-none focus:ring-2 focus:ring-mint/10" />
+            <p class="mt-2 text-[10px] text-muted">En esta demo la invitación no se envía.</p>
+          </div>
+        </div>
+
+        <div data-step-panel="7" hidden>
+          <p class="text-[10px] font-semibold uppercase tracking-[0.17em] text-gold">Paso 7 · Revisión</p>
+          <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">Todo listo para empezar</h2>
+          <p class="mt-2 text-sm leading-relaxed text-paper-muted">Revisa tu configuración antes de activar la vista de demostración.</p>
+
+          <div class="mt-6 rounded-2xl border border-line bg-ink p-4 sm:p-6">
+            <div class="flex items-start justify-between gap-4 border-b border-line pb-4">
+              <div>
+                <p data-review-category class="text-[10px] font-semibold uppercase tracking-[0.16em] text-aqua">Tu negocio</p>
+                <h3 data-review-business-name class="mt-1 text-xl font-semibold text-paper">—</h3>
+                <p data-review-location class="mt-1 text-xs text-muted"></p>
+              </div>
+              <span data-review-theme-chip class="rounded-full border border-line bg-panel px-3 py-1.5 text-[10px] text-paper-muted">Tema</span>
+            </div>
+            <dl class="mt-4 grid gap-4 sm:grid-cols-2">
+              <div>
+                <dt class="text-[10px] uppercase tracking-[0.14em] text-muted">Programa</dt>
+                <dd data-review-program class="mt-1 text-sm font-medium text-paper">—</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] uppercase tracking-[0.14em] text-muted">Recompensa</dt>
+                <dd data-review-reward class="mt-1 text-sm font-medium text-paper">—</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] uppercase tracking-[0.14em] text-muted">Primera promoción</dt>
+                <dd data-review-promo class="mt-1 text-sm font-medium text-paper">—</dd>
+              </div>
+              <div>
+                <dt class="text-[10px] uppercase tracking-[0.14em] text-muted">Acceso a escaneo</dt>
+                <dd data-review-scanner class="mt-1 text-sm font-medium text-paper">Propietario</dd>
+              </div>
+            </dl>
+          </div>
+          <p class="mt-4 rounded-xl border border-gold/15 bg-gold/[0.04] p-3 text-xs leading-relaxed text-paper-muted">Al activar, la demostración guardará tu configuración en este navegador. No se conectará ni publicará en Supabase.</p>
+        </div>
+
+        <p data-step-error role="alert" class="mt-5 hidden rounded-xl border border-coral/20 bg-coral/[0.06] px-3 py-2.5 text-xs text-[#ffc0ad]"></p>
+
+        <div class="mt-7 flex flex-col-reverse gap-3 border-t border-line pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <button data-step-back type="button" class="min-h-11 rounded-xl border border-line px-4 text-sm font-medium text-paper-muted transition hover:border-paper-muted/40 hover:text-paper">
+            Volver
+          </button>
+          <div class="flex flex-col-reverse gap-3 sm:flex-row">
+            <button data-step-next type="button" class="inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-gold px-5 text-sm font-semibold text-ink transition hover:bg-gold-bright">
+              Continuar <span aria-hidden="true">→</span>
+            </button>
+            <button data-step-finish type="button" class="hidden min-h-12 items-center justify-center gap-2 rounded-2xl bg-mint px-5 text-sm font-semibold text-ink transition hover:bg-[#a8e7c6]">
+              Activar mi negocio <Icon name="check" size={17} />
+            </button>
+          </div>
+        </div>
+      </form>
+
+      <section data-onboarding-complete hidden class="rounded-3xl border border-mint/20 bg-panel p-5 shadow-2xl shadow-black/10 sm:p-7 lg:p-8">
+        <div class="flex items-start gap-4">
+          <span class="grid size-12 shrink-0 place-items-center rounded-2xl bg-mint/10 text-mint"><Icon name="check" size={23} /></span>
+          <div>
+            <p class="text-[10px] font-semibold uppercase tracking-[0.16em] text-mint">Configuración completada</p>
+            <h2 class="mt-2 font-display text-2xl font-semibold tracking-tight text-paper sm:text-3xl">¡<span data-complete-business-name>Tu negocio</span> está listo!</h2>
+            <p class="mt-2 text-sm leading-relaxed text-paper-muted">Tu configuración de demostración quedó guardada en este navegador.</p>
+          </div>
+        </div>
+
+        <div class="mt-7 rounded-2xl border border-line bg-ink p-4 sm:p-5">
+          <div class="flex items-end justify-between gap-3">
+            <div>
+              <h3 class="text-sm font-semibold text-paper">Siguientes pasos</h3>
+              <p class="mt-1 text-xs text-muted">Puedes completarlos ahora o volver después.</p>
+            </div>
+            <span data-remaining-tasks class="text-[10px] text-paper-muted"></span>
+          </div>
+          <ul data-follow-up-list class="mt-4 space-y-2">
+            <li data-follow-up-task="logo" class="flex items-center gap-3 rounded-xl border border-line bg-panel p-3">
+              <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-lavender/10 text-lavender"><Icon name="sparkles" size={16} /></span>
+              <span class="min-w-0 flex-1"><span class="block text-xs font-medium text-paper">Agregar el logotipo</span><span class="mt-0.5 block text-[10px] text-muted">Haz que tu tarjeta se sienta más tuya.</span></span>
+              <button data-complete-task="logo" type="button" class="shrink-0 rounded-lg border border-line px-3 py-2 text-[10px] font-medium text-paper-muted transition hover:border-lavender/40 hover:text-paper">Listo</button>
+            </li>
+            <li data-follow-up-task="staff" class="flex items-center gap-3 rounded-xl border border-line bg-panel p-3">
+              <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-aqua/10 text-aqua"><Icon name="users" size={16} /></span>
+              <span class="min-w-0 flex-1"><span class="block text-xs font-medium text-paper">Invitar a alguien del equipo</span><span class="mt-0.5 block text-[10px] text-muted">Comparte el acceso de escaneo.</span></span>
+              <button data-complete-task="staff" type="button" class="shrink-0 rounded-lg border border-line px-3 py-2 text-[10px] font-medium text-paper-muted transition hover:border-aqua/40 hover:text-paper">Listo</button>
+            </li>
+            <li data-follow-up-task="location" class="flex items-center gap-3 rounded-xl border border-line bg-panel p-3">
+              <span class="grid size-8 shrink-0 place-items-center rounded-lg bg-coral/10 text-coral"><Icon name="location" size={16} /></span>
+              <span class="min-w-0 flex-1"><span class="block text-xs font-medium text-paper">Agregar otra sucursal</span><span class="mt-0.5 block text-[10px] text-muted">Tu programa puede compartirse entre ubicaciones.</span></span>
+              <button data-complete-task="location" type="button" class="shrink-0 rounded-lg border border-line px-3 py-2 text-[10px] font-medium text-paper-muted transition hover:border-coral/40 hover:text-paper">Listo</button>
+            </li>
+          </ul>
+          <p data-follow-up-empty hidden class="mt-4 rounded-xl border border-mint/20 bg-mint/[0.05] p-3 text-xs text-mint">Todo listo. Tu negocio está preparado para recibir a sus primeros clientes.</p>
+        </div>
+
+        <div class="mt-6 flex flex-col gap-3 sm:flex-row sm:justify-between">
+          <button data-reset-demo type="button" class="min-h-11 rounded-xl border border-line px-4 text-xs font-medium text-paper-muted transition hover:border-coral/40 hover:text-paper">Reiniciar demostración</button>
+          <a href="/negocio/" class="inline-flex min-h-12 items-center justify-center rounded-2xl bg-gold px-5 text-sm font-semibold text-ink transition hover:bg-gold-bright">Ver panel de demostración</a>
+        </div>
+      </section>
+    </section>
+  </main>
+</div>
+
+<script is:inline type="module" src="/scripts/business-onboarding.js"></script>
