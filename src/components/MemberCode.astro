@@ -28,9 +28,9 @@ const qrImage = await QRCode.toDataURL(memberId, {
   </div>
 
   <div class="mt-4 flex flex-col items-center gap-4 rounded-2xl bg-ink p-3 min-[380px]:flex-row sm:p-4">
-    <a href="#codigo-ampliado" class="shrink-0 rounded-xl bg-white p-2 transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" aria-label="Ampliar código QR">
+    <button data-open-qr-dialog type="button" aria-haspopup="dialog" class="shrink-0 rounded-xl bg-white p-2 transition hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" aria-label="Ampliar código QR">
       <img src={qrImage} alt="Código QR personal de Karol" width="148" height="148" class="size-[132px] rounded-lg sm:size-[148px]" />
-    </a>
+    </button>
     <div class="min-w-0">
       <p class="text-xs font-semibold leading-relaxed text-paper">Muéstralo en caja para sumar puntos.</p>
       <p class="mt-2 text-[10px] leading-relaxed text-muted">Tu código está siempre disponible. Tócalo para ampliarlo.</p>
@@ -42,17 +42,16 @@ const qrImage = await QRCode.toDataURL(memberId, {
   </div>
 </section>
 
-<div id="codigo-ampliado" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-md target:flex target:animate-wallet-backdrop" role="dialog" aria-modal="true" aria-label="Código QR ampliado">
-  <a href="#codigo-cliente" class="absolute inset-0" aria-label="Cerrar código ampliado"></a>
-  <section class="relative z-10 w-full max-w-sm rounded-3xl border border-line bg-panel p-5 text-center shadow-2xl sm:p-7">
+<dialog data-qr-dialog aria-label="Código QR ampliado" class="wallet-membership-dialog wallet-qr-dialog m-auto w-[calc(100%-2rem)] max-w-sm rounded-3xl border border-line bg-panel p-5 text-center text-paper shadow-2xl sm:p-7">
+  <section class="w-full">
     <div class="flex items-start justify-between text-left">
       <div>
         <p class="text-[10px] font-semibold uppercase tracking-[0.18em] text-gold">Tu identificación</p>
         <h2 class="mt-1 text-lg font-semibold text-paper">Escanea para encontrarme</h2>
       </div>
-      <a href="#codigo-cliente" class="grid size-9 place-items-center rounded-full border border-line text-paper-muted transition hover:text-paper" aria-label="Cerrar">
+      <button data-close-qr-dialog type="button" class="grid size-9 place-items-center rounded-full border border-line text-paper-muted transition hover:text-paper focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gold" aria-label="Cerrar código ampliado">
         <span aria-hidden="true" class="text-xl leading-none">×</span>
-      </a>
+      </button>
     </div>
     <div class="mx-auto mt-5 w-fit rounded-2xl bg-white p-3 shadow-xl">
       <img src={qrImage} alt="Código QR personal ampliado de Karol" width="280" height="280" class="size-64 sm:size-70" />
@@ -61,4 +60,4 @@ const qrImage = await QRCode.toDataURL(memberId, {
     <p class="mt-2 text-xs text-paper-muted">Código manual: <strong class="font-mono tracking-[0.14em] text-paper">{manualCode}</strong></p>
     <p class="mt-2 text-xs text-muted">El equipo confirmará tu nombre antes de continuar.</p>
   </section>
-</div>
+</dialog>

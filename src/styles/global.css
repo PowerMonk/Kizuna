@@ -159,7 +159,10 @@
       animation: none;
     }
 
-    #codigo-ampliado:target {
+    dialog.wallet-qr-dialog[open] {
+      animation: none;
+    }
+    dialog.wallet-qr-dialog[open]::backdrop {
       animation: none;
     }
   }
