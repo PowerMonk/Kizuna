@@ -42,7 +42,7 @@ const qrImage = await QRCode.toDataURL(memberId, {
   </div>
 </section>
 
-<div id="codigo-ampliado" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-md target:flex" role="dialog" aria-modal="true" aria-label="Código QR ampliado">
+<div id="codigo-ampliado" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/90 p-4 backdrop-blur-md target:flex target:animate-wallet-backdrop" role="dialog" aria-modal="true" aria-label="Código QR ampliado">
   <a href="#codigo-cliente" class="absolute inset-0" aria-label="Cerrar código ampliado"></a>
   <section class="relative z-10 w-full max-w-sm rounded-3xl border border-line bg-panel p-5 text-center shadow-2xl sm:p-7">
     <div class="flex items-start justify-between text-left">
