@@ -6,9 +6,9 @@ if (app) {
   const completeView = app.querySelector("[data-onboarding-complete]");
   const stepPanels = Array.from(app.querySelectorAll("[data-step-panel]"));
   const stepIndicators = Array.from(app.querySelectorAll("[data-step-indicator]"));
-  const stepCount = app.querySelector("[data-step-count]");
-  const stepProgress = app.querySelector("[data-step-progress]");
-  const progressPercent = app.querySelector("[data-progress-percent]");
+  const stepCounts = Array.from(app.querySelectorAll("[data-step-count]"));
+  const stepProgressBars = Array.from(app.querySelectorAll("[data-step-progress]"));
+  const progressPercents = Array.from(app.querySelectorAll("[data-progress-percent]"));
   const stepError = app.querySelector("[data-step-error]");
   const backButton = app.querySelector("[data-step-back]");
   const nextButton = app.querySelector("[data-step-next]");
@@ -22,6 +22,9 @@ if (app) {
   const promoButtons = Array.from(app.querySelectorAll("[data-promo-template]"));
   const resetButtons = Array.from(app.querySelectorAll("[data-reset-demo]"));
   const logoInput = app.querySelector("[data-logo-input]");
+  const logoDropzone = app.querySelector("[data-logo-dropzone]");
+  const logoError = app.querySelector("[data-logo-error]");
+  const maxLogoSize = 1024 * 1024;
 
   const themeNames = {
     cobalto: "Cobalto",
@@ -93,6 +96,7 @@ if (app) {
     theme: "",
     accent: "ambar",
     logoName: "",
+    logoDataUrl: "",
     loyaltyType: "",
     visitsGoal: "",
     spendThreshold: "",
@@ -114,10 +118,17 @@ if (app) {
 
       const parsed = JSON.parse(saved);
       if (!parsed || typeof parsed !== "object") return makeEmptyDraft();
+      const logoDataUrl = typeof parsed.logoDataUrl === "string" &&
+        parsed.logoDataUrl.length <= 1_450_000 &&
+        /^data:image\/(png|jpeg|webp);base64,/i.test(parsed.logoDataUrl)
+        ? parsed.logoDataUrl
+        : "";
 
       return {
         ...makeEmptyDraft(),
         ...parsed,
+        logoName: logoDataUrl ? String(parsed.logoName ?? "") : "",
+        logoDataUrl,
         currentStep: Math.min(7, Math.max(1, Number(parsed.currentStep) || 1)),
         followUps: { ...makeEmptyDraft().followUps, ...parsed.followUps },
       };
@@ -144,6 +155,72 @@ if (app) {
         String(button.dataset[valueAttribute] === selectedValue),
       );
     });
+  };
+
+  const updateLogoPreview = () => {
+    const logoImage = app.querySelector("[data-preview-logo]");
+    const logoMark = app.querySelector("[data-preview-mark]");
+    if (!logoImage || !logoMark) return;
+
+    if (draft.logoDataUrl) {
+      logoImage.src = draft.logoDataUrl;
+      logoImage.alt = `Logotipo de ${draft.businessName || "tu negocio"}`;
+      logoImage.hidden = false;
+      logoMark.hidden = true;
+      return;
+    }
+
+    logoImage.removeAttribute("src");
+    logoImage.hidden = true;
+    logoMark.hidden = false;
+    logoMark.textContent = draft.businessName.trim().charAt(0).toUpperCase() || "K";
+  };
+
+  const handleLogoFile = (file) => {
+    if (!file) return;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      if (logoError) {
+        logoError.textContent = "Usa una imagen PNG, JPG o WebP.";
+        logoError.hidden = false;
+      }
+      if (logoInput instanceof HTMLInputElement) logoInput.value = "";
+      return;
+    }
+    if (file.size > maxLogoSize) {
+      if (logoError) {
+        logoError.textContent = "La imagen debe pesar 1 MB o menos para esta demostración.";
+        logoError.hidden = false;
+      }
+      if (logoInput instanceof HTMLInputElement) logoInput.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      if (typeof reader.result !== "string" || !/^data:image\/(png|jpeg|webp);base64,/i.test(reader.result)) {
+        if (logoError) {
+          logoError.textContent = "No pudimos leer esa imagen. Intenta con otro archivo.";
+          logoError.hidden = false;
+        }
+        return;
+      }
+
+      draft.logoName = file.name;
+      draft.logoDataUrl = reader.result;
+      if (logoError) {
+        logoError.textContent = "";
+        logoError.hidden = true;
+      }
+      updateDynamicFields();
+      persistDraft();
+    });
+    reader.addEventListener("error", () => {
+      if (logoError) {
+        logoError.textContent = "No pudimos leer esa imagen. Intenta con otro archivo.";
+        logoError.hidden = false;
+      }
+    });
+    reader.readAsDataURL(file);
   };
 
   const applyThemePreview = () => {
@@ -181,6 +258,7 @@ if (app) {
     if (businessCategory) {
       businessCategory.textContent = categoryNames[draft.businessCategory] || "Tu categoría";
     }
+    updateLogoPreview();
   };
 
   const updateDynamicFields = () => {
@@ -206,6 +284,7 @@ if (app) {
 
     const logoName = app.querySelector("[data-logo-name]");
     if (logoName) logoName.textContent = draft.logoName || "Puedes agregarlo después.";
+    updateLogoPreview();
   };
 
   const updateReview = () => {
@@ -242,7 +321,7 @@ if (app) {
     const tasks = Array.from(app.querySelectorAll("[data-follow-up-task]"));
     tasks.forEach((task) => {
       const taskName = task.dataset.followUpTask;
-      const completed = Boolean(draft.followUps[taskName]) || (taskName === "logo" && Boolean(draft.logoName));
+      const completed = Boolean(draft.followUps[taskName]) || (taskName === "logo" && Boolean(draft.logoDataUrl));
       task.hidden = completed;
     });
 
@@ -273,12 +352,17 @@ if (app) {
       }
     });
 
-    if (stepCount) stepCount.textContent = `Paso ${visibleStep} de 7`;
-    if (progressPercent) progressPercent.textContent = `${Math.round((visibleStep / 7) * 100)}%`;
-    if (stepProgress instanceof HTMLProgressElement) {
-      stepProgress.max = 7;
-      stepProgress.value = visibleStep;
-    }
+    stepCounts.forEach((element) => {
+      element.textContent = `Paso ${visibleStep} de 7`;
+    });
+    progressPercents.forEach((element) => {
+      element.textContent = `${Math.round((visibleStep / 7) * 100)}%`;
+    });
+    stepProgressBars.forEach((progress) => {
+      if (!(progress instanceof HTMLProgressElement)) return;
+      progress.max = 7;
+      progress.value = visibleStep;
+    });
 
     if (draft.completed) {
       renderFollowUps();
@@ -372,6 +456,11 @@ if (app) {
       if (field instanceof HTMLSelectElement) field.value = "";
     });
     if (logoInput instanceof HTMLInputElement) logoInput.value = "";
+    if (logoError) {
+      logoError.textContent = "";
+      logoError.hidden = true;
+    }
+    if (logoDropzone) logoDropzone.dataset.dragging = "false";
     clearError();
     applyThemePreview();
     render();
@@ -448,9 +537,27 @@ if (app) {
 
   if (logoInput instanceof HTMLInputElement) {
     logoInput.addEventListener("change", () => {
-      draft.logoName = logoInput.files?.[0]?.name ?? "";
-      updateDynamicFields();
-      persistDraft();
+      handleLogoFile(logoInput.files?.[0]);
+    });
+  }
+
+  if (logoDropzone && logoInput instanceof HTMLInputElement) {
+    ["dragenter", "dragover"].forEach((eventName) => {
+      logoDropzone.addEventListener(eventName, (event) => {
+        event.preventDefault();
+        logoDropzone.dataset.dragging = "true";
+      });
+    });
+
+    logoDropzone.addEventListener("dragleave", (event) => {
+      if (event.relatedTarget instanceof Node && logoDropzone.contains(event.relatedTarget)) return;
+      logoDropzone.dataset.dragging = "false";
+    });
+
+    logoDropzone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      logoDropzone.dataset.dragging = "false";
+      handleLogoFile(event.dataTransfer?.files?.[0]);
     });
   }
 

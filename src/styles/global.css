@@ -158,5 +158,9 @@
     dialog.wallet-membership-dialog[data-closing="true"] {
       animation: none;
     }
+
+    #codigo-ampliado:target {
+      animation: none;
+    }
   }
 }
