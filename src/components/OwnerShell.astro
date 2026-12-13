@@ -4,7 +4,7 @@ import BrandMark from "./BrandMark.astro";
 import Icon from "./Icon.astro";
 
 interface Props {
-  active: "overview" | "promotions";
+  active: "overview" | "promotions" | "staff" | "wallet";
   title: string;
   description?: string;
 }
@@ -17,9 +17,16 @@ const navItems = [
 ] as const;
 
 const workspaces = [
-  { label: "Terminal de equipo", href: "/staff/", icon: "scan" },
-  { label: "Cartera cliente", href: "/wallet/", icon: "wallet" },
+  { label: "Terminal de equipo", href: "/staff/", icon: "scan", key: "staff" },
+  { label: "Cartera cliente", href: "/wallet/", icon: "wallet", key: "wallet" },
 ] as const;
+
+const activeLabel = {
+  overview: "Resumen",
+  promotions: "Promociones",
+  staff: "Terminal de equipo",
+  wallet: "Cartera cliente",
+}[active];
 ---
 
 <AppLayout title={title} description={description}>
@@ -72,7 +79,13 @@ const workspaces = [
         {workspaces.map((item) => (
           <a
             href={item.href}
-            class="flex items-center gap-3 rounded-xl px-3 py-3 text-sm text-paper-muted transition-colors hover:bg-panel-raised hover:text-paper"
+            aria-current={active === item.key ? "page" : undefined}
+            class:list={[
+              "flex items-center gap-3 rounded-xl px-3 py-3 text-sm transition-colors",
+              active === item.key
+                ? "bg-gold/10 font-medium text-gold-bright"
+                : "text-paper-muted hover:bg-panel-raised hover:text-paper",
+            ]}
           >
             <Icon name={item.icon} size={18} />
             {item.label}
@@ -101,7 +114,7 @@ const workspaces = [
           <div class="hidden items-center gap-2 text-sm text-muted lg:flex">
             <span>Negocio</span>
             <span class="text-line">/</span>
-            <span class="text-paper">{active === "overview" ? "Resumen" : "Promociones"}</span>
+            <span class="text-paper">{activeLabel}</span>
           </div>
           <div class="ml-auto flex items-center gap-2 sm:gap-3">
             <span class="hidden items-center gap-2 rounded-full border border-line bg-panel px-3 py-2 text-xs text-paper-muted sm:flex">
@@ -143,11 +156,11 @@ const workspaces = [
           <Icon name="gift" size={19} />
           Promos
         </a>
-        <a href="/staff/" class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] text-muted">
+        <a href="/staff/" aria-current={active === "staff" ? "page" : undefined} class:list={["flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px]", active === "staff" ? "text-gold-bright" : "text-muted"]}>
           <Icon name="scan" size={19} />
-          Equipo
+          Escáner
         </a>
-        <a href="/wallet/" class="flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px] text-muted">
+        <a href="/wallet/" aria-current={active === "wallet" ? "page" : undefined} class:list={["flex min-h-14 flex-col items-center justify-center gap-1 rounded-xl text-[10px]", active === "wallet" ? "text-gold-bright" : "text-muted"]}>
           <Icon name="wallet" size={19} />
           Cartera
         </a>

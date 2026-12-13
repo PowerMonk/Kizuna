@@ -294,3 +294,53 @@ if (triggers.length > 0 && dialog instanceof HTMLDialogElement) {
 
   dialog.addEventListener("close", restoreCard);
 }
+
+const qrDialog = document.querySelector("[data-qr-dialog]");
+const qrTrigger = document.querySelector("[data-open-qr-dialog]");
+
+if (qrDialog instanceof HTMLDialogElement && qrTrigger instanceof HTMLButtonElement) {
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let qrCloseTimer;
+
+  const closeQrDialog = () => {
+    if (!qrDialog.open || qrDialog.dataset.closing === "true") return;
+
+    if (reducedMotion) {
+      qrDialog.close();
+      return;
+    }
+
+    qrDialog.dataset.closing = "true";
+    qrCloseTimer = window.setTimeout(() => {
+      qrDialog.close();
+      qrDialog.removeAttribute("data-closing");
+      qrCloseTimer = undefined;
+    }, 300);
+  };
+
+  qrTrigger.addEventListener("click", () => {
+    if (qrCloseTimer) window.clearTimeout(qrCloseTimer);
+    qrDialog.removeAttribute("data-closing");
+    qrDialog.showModal();
+  });
+
+  qrDialog.querySelectorAll("[data-close-qr-dialog]").forEach((button) => {
+    button.addEventListener("click", closeQrDialog);
+  });
+
+  qrDialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeQrDialog();
+  });
+
+  qrDialog.addEventListener("click", (event) => {
+    if (event.target === qrDialog) closeQrDialog();
+  });
+
+  qrDialog.addEventListener("close", () => {
+    if (qrCloseTimer) window.clearTimeout(qrCloseTimer);
+    qrCloseTimer = undefined;
+    qrDialog.removeAttribute("data-closing");
+    qrTrigger.focus({ preventScroll: true });
+  });
+}
