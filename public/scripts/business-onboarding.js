@@ -13,6 +13,7 @@ if (app) {
   const backButton = app.querySelector("[data-step-back]");
   const nextButton = app.querySelector("[data-step-next]");
   const finishButton = app.querySelector("[data-step-finish]");
+  const reviewBackButton = app.querySelector("[data-review-back]");
   const saveStatus = app.querySelector("[data-save-status]");
   const formFields = Array.from(app.querySelectorAll("[data-field]"));
   const themeButtons = Array.from(app.querySelectorAll("[data-theme-choice]"));
@@ -24,7 +25,14 @@ if (app) {
   const logoInput = app.querySelector("[data-logo-input]");
   const logoDropzone = app.querySelector("[data-logo-dropzone]");
   const logoError = app.querySelector("[data-logo-error]");
+  const cropDialog = app.querySelector("[data-logo-crop-dialog]");
+  const cropCanvas = app.querySelector("[data-logo-crop-canvas]");
+  const cropZoom = app.querySelector("[data-logo-zoom]");
+  const cropError = app.querySelector("[data-crop-error]");
+  const cropApplyButton = app.querySelector("[data-crop-apply]");
+  const cropCancelButtons = Array.from(app.querySelectorAll("[data-crop-cancel]"));
   const maxLogoSize = 1024 * 1024;
+  const cropSize = 320;
 
   const themeNames = {
     cobalto: "Cobalto",
@@ -138,6 +146,14 @@ if (app) {
   };
 
   let draft = readDraft();
+  let cropImage;
+  let pendingLogoName = "";
+  let cropOffsetX = 0;
+  let cropOffsetY = 0;
+  let dragPointerId;
+  let lastPointerX = 0;
+  let lastPointerY = 0;
+  let logoReadSequence = 0;
 
   const persistDraft = () => {
     try {
@@ -146,6 +162,114 @@ if (app) {
     } catch {
       if (saveStatus) saveStatus.textContent = "No se pudo guardar en este navegador.";
     }
+  };
+
+  const drawLogoCrop = () => {
+    if (!(cropCanvas instanceof HTMLCanvasElement) || !cropImage) return;
+    const context = cropCanvas.getContext("2d");
+    if (!context) {
+      if (cropError) {
+        cropError.textContent = "No se pudo preparar la vista de recorte en este navegador.";
+        cropError.hidden = false;
+      }
+      return;
+    }
+
+    const zoom = Number(cropZoom?.value ?? 1);
+    const baseScale = Math.max(
+      cropSize / cropImage.naturalWidth,
+      cropSize / cropImage.naturalHeight,
+    );
+    const imageWidth = cropImage.naturalWidth * baseScale * zoom;
+    const imageHeight = cropImage.naturalHeight * baseScale * zoom;
+    const maxOffsetX = Math.max(0, (imageWidth - cropSize) / 2);
+    const maxOffsetY = Math.max(0, (imageHeight - cropSize) / 2);
+
+    cropOffsetX = Math.min(maxOffsetX, Math.max(-maxOffsetX, cropOffsetX));
+    cropOffsetY = Math.min(maxOffsetY, Math.max(-maxOffsetY, cropOffsetY));
+
+    const imageX = (cropSize - imageWidth) / 2 + cropOffsetX;
+    const imageY = (cropSize - imageHeight) / 2 + cropOffsetY;
+
+    context.clearRect(0, 0, cropSize, cropSize);
+    context.save();
+    context.beginPath();
+    context.arc(cropSize / 2, cropSize / 2, cropSize / 2, 0, Math.PI * 2);
+    context.clip();
+    context.imageSmoothingEnabled = true;
+    context.imageSmoothingQuality = "high";
+    context.drawImage(cropImage, imageX, imageY, imageWidth, imageHeight);
+    context.restore();
+  };
+
+  const loadLogoForCrop = (file) => {
+    if (!file) return;
+    const requestId = ++logoReadSequence;
+    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
+      if (logoError) {
+        logoError.textContent = "Usa una imagen PNG, JPG o WebP.";
+        logoError.hidden = false;
+      }
+      if (logoInput instanceof HTMLInputElement) logoInput.value = "";
+      return;
+    }
+    if (file.size > maxLogoSize) {
+      if (logoError) {
+        logoError.textContent = "La imagen debe pesar 1 MB o menos para esta demostración.";
+        logoError.hidden = false;
+      }
+      if (logoInput instanceof HTMLInputElement) logoInput.value = "";
+      return;
+    }
+
+    const reader = new FileReader();
+    reader.addEventListener("load", () => {
+      if (requestId !== logoReadSequence) return;
+      if (typeof reader.result !== "string") {
+        if (logoError) {
+          logoError.textContent = "No pudimos leer esa imagen. Intenta con otro archivo.";
+          logoError.hidden = false;
+        }
+        return;
+      }
+
+      const image = new Image();
+      image.addEventListener("load", () => {
+        if (requestId !== logoReadSequence) return;
+        cropImage = image;
+        pendingLogoName = file.name;
+        cropOffsetX = 0;
+        cropOffsetY = 0;
+        if (cropZoom instanceof HTMLInputElement) cropZoom.value = "1";
+        if (logoError) {
+          logoError.textContent = "";
+          logoError.hidden = true;
+        }
+        if (cropError) {
+          cropError.textContent = "";
+          cropError.hidden = true;
+        }
+        drawLogoCrop();
+        if (cropDialog instanceof HTMLDialogElement && !cropDialog.open) cropDialog.showModal();
+      });
+      image.addEventListener("error", () => {
+        if (requestId !== logoReadSequence) return;
+        if (logoError) {
+          logoError.textContent = "No pudimos abrir esa imagen. Intenta con otro archivo.";
+          logoError.hidden = false;
+        }
+      });
+      image.src = reader.result;
+    });
+    reader.addEventListener("error", () => {
+      if (requestId !== logoReadSequence) return;
+      if (logoError) {
+        logoError.textContent = "No pudimos leer esa imagen. Intenta con otro archivo.";
+        logoError.hidden = false;
+      }
+    });
+    reader.readAsDataURL(file);
+    if (logoInput instanceof HTMLInputElement) logoInput.value = "";
   };
 
   const setPressedChoice = (buttons, selectedValue, valueAttribute) => {
@@ -173,54 +297,8 @@ if (app) {
     logoImage.removeAttribute("src");
     logoImage.hidden = true;
     logoMark.hidden = false;
-    logoMark.textContent = draft.businessName.trim().charAt(0).toUpperCase() || "K";
-  };
-
-  const handleLogoFile = (file) => {
-    if (!file) return;
-    if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-      if (logoError) {
-        logoError.textContent = "Usa una imagen PNG, JPG o WebP.";
-        logoError.hidden = false;
-      }
-      if (logoInput instanceof HTMLInputElement) logoInput.value = "";
-      return;
-    }
-    if (file.size > maxLogoSize) {
-      if (logoError) {
-        logoError.textContent = "La imagen debe pesar 1 MB o menos para esta demostración.";
-        logoError.hidden = false;
-      }
-      if (logoInput instanceof HTMLInputElement) logoInput.value = "";
-      return;
-    }
-
-    const reader = new FileReader();
-    reader.addEventListener("load", () => {
-      if (typeof reader.result !== "string" || !/^data:image\/(png|jpeg|webp);base64,/i.test(reader.result)) {
-        if (logoError) {
-          logoError.textContent = "No pudimos leer esa imagen. Intenta con otro archivo.";
-          logoError.hidden = false;
-        }
-        return;
-      }
-
-      draft.logoName = file.name;
-      draft.logoDataUrl = reader.result;
-      if (logoError) {
-        logoError.textContent = "";
-        logoError.hidden = true;
-      }
-      updateDynamicFields();
-      persistDraft();
-    });
-    reader.addEventListener("error", () => {
-      if (logoError) {
-        logoError.textContent = "No pudimos leer esa imagen. Intenta con otro archivo.";
-        logoError.hidden = false;
-      }
-    });
-    reader.readAsDataURL(file);
+    const businessName = typeof draft.businessName === "string" ? draft.businessName : "";
+    logoMark.textContent = businessName.trim().charAt(0).toUpperCase() || "K";
   };
 
   const applyThemePreview = () => {
@@ -451,11 +529,13 @@ if (app) {
       // The form still resets in memory if browser storage is unavailable.
     }
     draft = makeEmptyDraft();
+    logoReadSequence += 1;
     formFields.forEach((field) => {
       if (field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) field.value = "";
       if (field instanceof HTMLSelectElement) field.value = "";
     });
     if (logoInput instanceof HTMLInputElement) logoInput.value = "";
+    closeLogoCrop();
     if (logoError) {
       logoError.textContent = "";
       logoError.hidden = true;
@@ -537,7 +617,7 @@ if (app) {
 
   if (logoInput instanceof HTMLInputElement) {
     logoInput.addEventListener("change", () => {
-      handleLogoFile(logoInput.files?.[0]);
+      loadLogoForCrop(logoInput.files?.[0]);
     });
   }
 
@@ -557,9 +637,98 @@ if (app) {
     logoDropzone.addEventListener("drop", (event) => {
       event.preventDefault();
       logoDropzone.dataset.dragging = "false";
-      handleLogoFile(event.dataTransfer?.files?.[0]);
+      loadLogoForCrop(event.dataTransfer?.files?.[0]);
     });
   }
+
+  if (cropCanvas instanceof HTMLCanvasElement) {
+    cropCanvas.addEventListener("pointerdown", (event) => {
+      if (!cropImage) return;
+      event.preventDefault();
+      dragPointerId = event.pointerId;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      cropCanvas.setPointerCapture(event.pointerId);
+    });
+
+    cropCanvas.addEventListener("pointermove", (event) => {
+      if (!cropImage || dragPointerId !== event.pointerId) return;
+      const bounds = cropCanvas.getBoundingClientRect();
+      const scaleX = cropCanvas.width / bounds.width;
+      const scaleY = cropCanvas.height / bounds.height;
+      cropOffsetX += (event.clientX - lastPointerX) * scaleX;
+      cropOffsetY += (event.clientY - lastPointerY) * scaleY;
+      lastPointerX = event.clientX;
+      lastPointerY = event.clientY;
+      drawLogoCrop();
+    });
+
+    const finishCropDrag = (event) => {
+      if (dragPointerId !== event.pointerId) return;
+      dragPointerId = undefined;
+      if (cropCanvas.hasPointerCapture(event.pointerId)) {
+        cropCanvas.releasePointerCapture(event.pointerId);
+      }
+    };
+
+    cropCanvas.addEventListener("pointerup", finishCropDrag);
+    cropCanvas.addEventListener("pointercancel", finishCropDrag);
+    cropCanvas.addEventListener("lostpointercapture", () => {
+      dragPointerId = undefined;
+    });
+  }
+
+  cropZoom?.addEventListener("input", drawLogoCrop);
+
+  const closeLogoCrop = () => {
+    if (cropDialog instanceof HTMLDialogElement && cropDialog.open) cropDialog.close();
+    cropImage = undefined;
+    pendingLogoName = "";
+    dragPointerId = undefined;
+    if (cropCanvas instanceof HTMLCanvasElement) {
+      cropCanvas.getContext("2d")?.clearRect(0, 0, cropCanvas.width, cropCanvas.height);
+    }
+  };
+
+  cropCancelButtons.forEach((button) => {
+    button.addEventListener("click", closeLogoCrop);
+  });
+
+  cropDialog?.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    closeLogoCrop();
+  });
+
+  cropApplyButton?.addEventListener("click", () => {
+    if (!(cropCanvas instanceof HTMLCanvasElement) || !cropImage) return;
+    let circularLogo;
+    try {
+      circularLogo = cropCanvas.toDataURL("image/png");
+    } catch {
+      if (cropError) {
+        cropError.textContent = "No pudimos guardar el recorte. Intenta de nuevo.";
+        cropError.hidden = false;
+      }
+      return;
+    }
+    if (!circularLogo.startsWith("data:image/png;base64,")) {
+      if (cropError) {
+        cropError.textContent = "No pudimos guardar el recorte. Intenta de nuevo.";
+        cropError.hidden = false;
+      }
+      return;
+    }
+
+    draft.logoName = pendingLogoName;
+    draft.logoDataUrl = circularLogo;
+    if (logoError) {
+      logoError.textContent = "";
+      logoError.hidden = true;
+    }
+    updateDynamicFields();
+    persistDraft();
+    closeLogoCrop();
+  });
 
   backButton?.addEventListener("click", () => {
     if (draft.currentStep <= 1) return;
@@ -567,6 +736,14 @@ if (app) {
     persistDraft();
     render();
     clearError();
+  });
+
+  reviewBackButton?.addEventListener("click", () => {
+    draft.currentStep = 6;
+    persistDraft();
+    render();
+    clearError();
+    app.querySelector("[data-step-panel='6'] h2")?.focus?.({ preventScroll: true });
   });
 
   nextButton?.addEventListener("click", () => {
@@ -582,7 +759,7 @@ if (app) {
     if (!validateStep()) return;
     draft.completed = true;
     draft.currentStep = 7;
-    draft.followUps.logo = Boolean(draft.logoName);
+    draft.followUps.logo = Boolean(draft.logoDataUrl);
     persistDraft();
     render();
     completeView?.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "start" });

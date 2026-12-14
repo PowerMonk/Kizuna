@@ -1,5 +1,6 @@
 ---
 import Icon from "../../components/Icon.astro";
+import DemoStateGroup from "../../components/DemoStateGroup.astro";
 import MetricCard from "../../components/MetricCard.astro";
 import OwnerShell from "../../components/OwnerShell.astro";
 import PromoCard from "../../components/PromoCard.astro";
@@ -40,45 +41,38 @@ const featuredPromotions = promotions
     </a>
   </div>
 
-  <section
-    aria-label="Indicadores del negocio"
-    class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4"
-  >
-    <MetricCard
-      label="Clientes activos"
-      value="1,284"
-      change="12.8%"
-      caption="vs. mes pasado"
-      icon="users"
-      tone="lavender"
-    />
-    <MetricCard
-      label="Visitas registradas"
-      value="3,608"
-      change="8.4%"
-      caption="vs. mes pasado"
-      icon="trending"
-      tone="aqua"
-    />
-    <MetricCard
-      label="Recompensas canjeadas"
-      value="246"
-      change="5.2%"
-      caption="vs. mes pasado"
-      icon="gift"
-      tone="coral"
-    />
-    <MetricCard
-      label="Clientes que regresan"
-      value="68%"
-      change="2.1%"
-      caption="vs. mes pasado"
-      icon="coffee"
-      tone="mint"
-    />
-  </section>
+  <div class="mt-7">
+    <DemoStateGroup
+      label="Indicadores del negocio"
+      skeletonLayout="metrics"
+      skeletonCount={4}
+      emptyTitle="Tu panel está listo para crecer"
+      emptyDescription="Cuando registres las primeras visitas, aquí verás clientes activos, recompensas y frecuencia de regreso."
+      emptyActionLabel="Registrar primera visita"
+      emptyActionHref="/staff/"
+      errorDescription="No se pudieron cargar las métricas del negocio. Tus otras secciones siguen disponibles."
+    >
+      <section aria-label="Indicadores del negocio" class="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
+        <MetricCard label="Clientes activos" value="1,284" change="12.8%" caption="vs. mes pasado" icon="users" tone="lavender" />
+        <MetricCard label="Visitas registradas" value="3,608" change="8.4%" caption="vs. mes pasado" icon="trending" tone="aqua" />
+        <MetricCard label="Recompensas canjeadas" value="246" change="5.2%" caption="vs. mes pasado" icon="gift" tone="coral" />
+        <MetricCard label="Clientes que regresan" value="68%" change="2.1%" caption="vs. mes pasado" icon="coffee" tone="mint" />
+      </section>
+    </DemoStateGroup>
+  </div>
 
-  <section class="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.8fr)]">
+  <div class="mt-4">
+    <DemoStateGroup
+      label="visitas y programa de lealtad"
+      skeletonLayout="chart"
+      skeletonCount={2}
+      emptyTitle="Aquí aparecerá la actividad de tus clientes"
+      emptyDescription="Registra una visita desde la terminal para comenzar a ver el progreso de tu comunidad."
+      emptyActionLabel="Abrir terminal de equipo"
+      emptyActionHref="/staff/"
+      errorDescription="No se pudo cargar el análisis de visitas. Inténtalo de nuevo sin perder acceso a las demás secciones."
+    >
+  <section class="grid gap-4 xl:grid-cols-[minmax(0,1.65fr)_minmax(300px,0.8fr)]">
     <article class="overflow-hidden rounded-2xl border border-line bg-panel p-4 sm:p-6">
       <div class="flex flex-wrap items-start justify-between gap-4">
         <div>
@@ -213,8 +207,19 @@ const featuredPromotions = promotions
       </a>
     </article>
   </section>
+    </DemoStateGroup>
+  </div>
 
   <section class="mt-4 grid gap-4 xl:grid-cols-[minmax(0,1fr)_minmax(340px,0.82fr)]">
+    <DemoStateGroup
+      label="clientes frecuentes"
+      skeletonLayout="list"
+      skeletonCount={3}
+      emptyTitle="Aún no tienes clientes frecuentes"
+      emptyDescription="Cuando tus clientes empiecen a registrar visitas, aquí podrás reconocer a quienes vuelven seguido."
+      emptyActionLabel="Abrir terminal de equipo"
+      emptyActionHref="/staff/"
+    >
     <article class="rounded-2xl border border-line bg-panel p-4 sm:p-6">
       <div class="flex items-center justify-between gap-3">
         <div>
@@ -261,7 +266,17 @@ const featuredPromotions = promotions
         ))}
       </div>
     </article>
+    </DemoStateGroup>
 
+    <DemoStateGroup
+      label="actividad reciente"
+      skeletonLayout="list"
+      skeletonCount={3}
+      emptyTitle="Todavía no hay actividad"
+      emptyDescription="Las visitas y recompensas aparecerán aquí en cuanto registres la primera operación."
+      emptyActionLabel="Registrar primera visita"
+      emptyActionHref="/staff/"
+    >
     <article class="rounded-2xl border border-line bg-panel p-4 sm:p-6">
       <div class="flex items-center justify-between gap-3">
         <div>
@@ -296,6 +311,7 @@ const featuredPromotions = promotions
         ))}
       </div>
     </article>
+    </DemoStateGroup>
   </section>
 
   <section class="mt-7">
@@ -313,10 +329,21 @@ const featuredPromotions = promotions
         Ver todas <Icon name="arrow-up-right" size={15} />
       </a>
     </div>
-    <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-      {featuredPromotions.map((promotion) => (
-        <PromoCard promotion={promotion} compact />
-      ))}
-    </div>
+    <DemoStateGroup
+      label="promociones activas"
+      skeletonLayout="cards"
+      skeletonCount={3}
+      emptyTitle="Aún no tienes promociones activas"
+      emptyDescription="Crea una primera invitación para que tus clientes tengan una razón para volver."
+      emptyActionLabel="Crear primera promoción"
+      emptyActionHref="/negocio/promociones/nueva/"
+      errorDescription="No se pudieron cargar las promociones. Puedes reintentarlo sin perder el resto del panel."
+    >
+      <div class="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+        {featuredPromotions.map((promotion) => (
+          <PromoCard promotion={promotion} compact />
+        ))}
+      </div>
+    </DemoStateGroup>
   </section>
 </OwnerShell>

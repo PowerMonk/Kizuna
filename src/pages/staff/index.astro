@@ -1,5 +1,6 @@
 ---
 import Icon from "../../components/Icon.astro";
+import DemoStateGroup from "../../components/DemoStateGroup.astro";
 import OwnerShell from "../../components/OwnerShell.astro";
 import StaffScanner from "../../components/StaffScanner.astro";
 ---
@@ -16,8 +17,18 @@ import StaffScanner from "../../components/StaffScanner.astro";
       <StaffScanner />
     </div>
 
-    <aside class="space-y-4">
-      <section class="rounded-2xl border border-line bg-panel p-5">
+      <aside class="space-y-4">
+        <DemoStateGroup
+          label="actividad del turno"
+          skeletonLayout="metrics"
+          skeletonCount={2}
+          emptyTitle="Aún no hay visitas en este turno"
+          emptyDescription="Cuando registres la primera operación, aquí aparecerá el resumen de actividad."
+          emptyActionLabel="Escanear primera visita"
+          emptyActionHref="#lector-qr"
+          errorDescription="No se pudo cargar el resumen del turno. El escáner sigue disponible."
+        >
+        <section class="rounded-2xl border border-line bg-panel p-5">
         <div class="flex items-center justify-between">
           <div>
             <p class="text-xs text-muted">Tu turno</p>
@@ -34,9 +45,10 @@ import StaffScanner from "../../components/StaffScanner.astro";
           <span class="text-sm font-semibold text-paper">3</span>
         </div>
         <p class="mt-4 text-[10px] text-muted">Resumen de demostración del turno actual.</p>
-      </section>
+        </section>
+        </DemoStateGroup>
 
-      <section class="rounded-2xl border border-line bg-panel p-5">
+        <section class="rounded-2xl border border-line bg-panel p-5">
         <div class="flex items-center gap-2">
           <Icon name="shield" size={17} class="text-gold" />
           <h2 class="text-sm font-semibold text-paper">Antes de registrar</h2>
