@@ -1,96 +1,85 @@
 # Kizuna: current state and next steps
 
-This document records what is implemented in the repository today, what remains a prototype, and a recommended order for the next implementation phase. It supplements `agents.md`; it does not replace the open product decisions there.
+This document records what is implemented in the repository today, what remains a prototype, and a recommended order for the next implementation phase. It supplements `agents.md`; it does not replace the product decisions that are still open.
 
 ## Product direction
 
-Kizuna is a multi-tenant loyalty and customer-retention platform for local businesses. The intended product has three experiences:
+Kizuna is a multi-tenant loyalty and customer-retention platform for local businesses. The product is intended to have three connected experiences:
 
-- **Business OS:** owners configure a loyalty program, manage promotions, staff, customers, and activity.
-- **Staff Terminal:** staff identify customers, record eligible visits/purchases, and eventually redeem rewards.
-- **Customer Wallet:** customers keep loyalty memberships, progress, rewards, and promotions in one mobile-friendly web experience.
+- **Business OS:** owners configure loyalty programs, branding, rewards, staff, promotions, and view activity.
+- **Staff Terminal:** authorized staff identify a customer, record a qualifying visit or purchase, and eventually redeem rewards.
+- **Customer Wallet:** customers manage memberships, points, rewards, and promotions across businesses in one mobile-friendly web experience.
 
-The preferred long-term architecture remains a modular monolith using a shared user identity, business memberships/roles, PostgreSQL/Supabase, server-side authorization, and RLS. These are product/architecture intentions, not implemented backend guarantees.
+The preferred long-term architecture remains a modular monolith with a shared user identity, business memberships/roles, PostgreSQL/Supabase, server-side authorization, and RLS. These are goals—not guarantees provided by the current UI.
 
-## What exists today
-
-### Routes and UI
+## Implemented UI
 
 | Route | Current purpose |
 | --- | --- |
-| `/` | Spanish public landing page, colorful hero cards, responsive bento “Cómo funciona” section, and marketing footer. |
-| `/negocio/configuracion-inicial/` | Seven-step business onboarding prototype. |
-| `/negocio/` | Owner dashboard preview with sample metrics, a sample visits chart, frequent customers, recent activity, and promotions. |
-| `/negocio/promociones/` | Sample active, scheduled, and draft promotions. |
+| `/` | Spanish public landing page with a colorful card hero, responsive bento “Cómo funciona” section, and multi-column footer. |
+| `/negocio/configuracion-inicial/` | Seven-step owner onboarding demo. |
+| `/negocio/` | Business dashboard preview with sample metrics, a visits chart, frequent customers, recent activity, and promotions. |
+| `/negocio/promociones/` | Active, scheduled, and draft promotion preview. |
 | `/negocio/promociones/nueva/` | Promotion-builder UI preview; save/publish is not connected. |
-| `/staff/` | Camera QR scanner, manual numeric-code fallback, and customer-name confirmation. It is rendered inside the business shell for the owner preview. |
-| `/wallet/` | Customer wallet with colorful merchant-specific membership cards, QR identity, promotions, and card-flip detail view. |
+| `/staff/` | Camera QR scanner, manual numeric-code fallback, and customer-name confirmation. It is shown inside the business shell for the owner preview. |
+| `/wallet/` | Customer wallet with colorful merchant-specific membership cards, QR identity, promotions, and a flip-to-promotions card detail view. |
 
-### Onboarding prototype
+### Onboarding demo
 
-The owner flow has seven steps:
+The wizard is blank for a new demo and contains these steps:
 
-1. Business name and category, with an optional primary-location name.
-2. One of four starter themes (Cobalto, Bosque, Lavanda, Arcilla), an accent-color choice, and an optional logo.
-3. One of two loyalty mechanics: visits or spend. Item-quantity rewards are deliberately absent from V1.
-4. First reward.
-5. Required first promotion, with starter templates.
-6. Owner scanner access by default; optional staff-invite email.
-7. Review and create the demo business.
+1. Business name and category, plus an optional primary-location name.
+2. Select a theme preset (Cobalto, Bosque, Lavanda, or Arcilla), choose an accent, and optionally add a logo.
+3. Choose **visits** or **spend-based points**. Item-quantity rewards are excluded from the initial flow.
+4. Define the first reward.
+5. Create the required first promotion from a simple template or custom copy.
+6. The owner is the first person allowed to scan; a staff invite is optional.
+7. Review and create the demo setup.
 
-The draft is saved in browser `localStorage` under `kizuna:demo:business-onboarding:v1`; **it does not create Supabase records**. “Reiniciar demo” clears that draft. After completion, an optional checklist hides each item when marked complete. A selected PNG/JPG/WebP logo up to 1 MB is previewed on the sample membership card and kept as a data URL in local browser storage; it is not uploaded to server storage.
+The draft is saved locally in the browser under `kizuna:demo:business-onboarding:v1`. The logo accepts PNG/JPG/WebP up to 1 MB, is displayed through a circular mask in the card preview, and is stored as a data URL in local storage. There is no interactive crop/pan editor yet. **Nothing is uploaded to server storage or written to Supabase.** `Reiniciar demo` clears this local draft. On completion, optional setup tasks can be checked off and disappear. The completion screen links to `/negocio/`, which currently displays the separate Café Olmo demo dashboard.
 
-The final action opens the existing dashboard preview, which still shows Café Olmo sample analytics. The new business draft is not yet connected to that dashboard’s data.
+### Demo interactions and fixtures
 
-### Demo data and interactions
+- `src/data/mock-data.ts` contains typed fixtures for promotions, customers, recent activity, wallet memberships, and wallet offers. It is TypeScript data, not a JSON database.
+- Several KPI and chart values are hard-coded in `src/pages/negocio/index.astro`; they are not derived from stored transactions.
+- The wallet QR encodes the demo member token `KZ-MEMBER-1042`. The staff scanner maps it to Karol Cruz; manual codes `482193` and `208521` map to the two demo members.
+- Camera scanning and manual lookup open a confirmation dialog. **Neither path awards points or writes a transaction.**
+- The promotion pages show example content, not saved campaigns or actual campaign performance.
 
-`src/data/mock-data.ts` contains typed fixtures for promotions, wallet memberships/offers, recent activity, and frequent customers. These are TypeScript fixtures rather than a JSON database. Several owner-dashboard KPI values and chart points are also currently hard-coded in `src/pages/negocio/index.astro`.
+## Current technical state
 
-- The staff scanner uses `qr-scanner` and recognizes the demo QR token `KZ-MEMBER-1042`; the manual codes `482193` and `208521` are demo lookups. A successful lookup only opens a confirmation dialog—it does not award points or create a transaction.
-- Wallet QR images are generated at build/render time from demo member tokens. The flipped membership card shows that business’s sample offers and progress.
-- The promotion builder and dashboards display sample values; they do not save or calculate real campaigns, metrics, rewards, or balances.
+- Astro static pages with Tailwind CSS v4 via `@tailwindcss/vite`; Bun scripts are defined in `package.json`.
+- `qrcode` generates static wallet QR images. `qr-scanner` powers the staff camera workflow.
+- Styling uses Tailwind utilities and shared design/animation tokens in `src/styles/global.css`.
+- Client-side behavior is in external modules: `public/scripts/business-onboarding.js`, `public/scripts/landing-cards.js`, `public/scripts/wallet-memberships.js`, and `src/scripts/staff-scanner.ts`. Astro pages do not contain inline JavaScript bodies.
+- There is currently **no `supabase/` directory, schema, migration, seed configuration, Supabase client, API route, auth flow, or server data layer** in this repository. The local Supabase environment on the developer’s machine has not been connected to the project.
 
-### Current implementation stack
+## Not implemented yet
 
-- Astro static pages with Tailwind CSS v4 through `@tailwindcss/vite`.
-- Bun for installing and running the project.
-- `qrcode` for static wallet QR generation and `qr-scanner` for the staff camera workflow.
-- Tailwind utilities and shared tokens/animations in `src/styles/global.css`.
-- Client behavior is isolated in external scripts: `public/scripts/business-onboarding.js`, `public/scripts/landing-cards.js`, `public/scripts/wallet-memberships.js`, and the bundled `src/scripts/staff-scanner.ts`. Astro page markup has no inline script bodies.
+- Owner/customer authentication, sessions, global identity, account linking, and recovery.
+- Businesses, memberships, locations, programs, rewards, promotions, customers, or loyalty accounts persisted in a database.
+- Tenant-scoped server authorization, RLS policies, production role enforcement, or server-side validation. The owner shell is visible in the staff preview; production staff access must be restricted by auth and permissions.
+- Backend loyalty calculations, an append-only transaction ledger, idempotency, atomic redemptions, reversal/audit records, or real transaction history.
+- Real staff invitations, campaign scheduling/delivery, marketing consent, notifications, or customer discovery.
+- Real logo upload/storage; the onboarding logo preview is browser-local only.
+- New-business empty/loading/error views for real data. Current owner dashboard values are demo data and should not be shown as live activity for a newly created business.
 
-## What is not implemented
+## Remaining UI/UX work
 
-- No `supabase/` project configuration, migrations, schema, seed setup, Supabase client, or API routes currently exist in this repository. The local Supabase installation available on the developer’s machine is not yet connected to this codebase.
-- No sign-up/sign-in, sessions, global identity, account linking, password recovery, or business membership records.
-- No tenant isolation, RLS policies, server authorization, or production role enforcement. The staff preview currently uses the business shell; staff-only navigation must be restricted by authorization before production.
-- No business, location, loyalty-program, theme, reward, promotion, customer, account, ledger, or redemption records are persisted to a database.
-- No server-side points calculation, transaction ledger, idempotency, redemption atomicity, reversal/audit handling, or real transaction history.
-- No real email invitation, promotion scheduling/delivery, marketing-consent handling, notification service, or customer discovery.
-- No real logo upload/storage. The onboarding only stores a small image preview in this browser.
-- The spending-point remainder/rounding rule still needs a decision before implementing real awards. The onboarding currently captures the spend threshold and points rate and states that total paid includes tips.
-
-## UI/UX work still worth doing
-
-- Review the onboarding on actual phone sizes and test every step’s validation, saved-draft recovery, reset, theme/accent selection, logo drag/drop, and completion checklist.
-- Design true empty, loading, and error states for a newly created business. The current `/negocio/` metrics are deliberately demo data and should not be presented as live activity.
-- Finish the real logo editor/upload experience when storage is selected: image validation, crop/preview, and persisted business branding.
-- Validate first-promotion copy, campaign templates, eligibility, and duration with real businesses.
-- Test wallet flip/QR modals and camera/manual scanning across mobile browsers, keyboard navigation, camera permission denial, and reduced-motion settings.
-- Revisit the final onboarding step once authentication, launch/publish semantics, and location requirements are decided.
+- Test the onboarding wizard and logo editor across phone sizes, keyboard navigation, camera permission states, reduced-motion settings, and refresh/reset behavior.
+- Define clear empty, loading, and retryable error states for a new business dashboard, customer/activity lists, promotions, and staff scan lookup.
+- Replace demo metrics with explicit empty states for a new business while keeping the sample dashboard available as a design preview.
+- Validate the first-promotion templates and required fields with actual local businesses.
+- Refine logo editing after selecting storage: crop positioning, zoom, image limits, persisted branding, and recovery when upload fails.
+- Review staff navigation after the role model exists so employees cannot access owner analytics merely by using a URL.
 
 ## Recommended implementation order
 
-1. **Keep demo fixtures separate.** Preserve `src/data/mock-data.ts` for UI previews/tests. A new business should receive an empty business state, not seeded fake transactions or customers. Refactor the owner dashboard to consume a data object so demo, empty, loading, and populated states are explicit.
-2. **Confirm the onboarding contract.** Required fields are business name, theme, one loyalty type, its rule, first reward, and one first promotion. The owner is the first scanner; staff invitations and extra locations can remain optional. Keep the two V1 mechanics (visits and spend) and defer item-count rules until itemized sales are available.
-3. **Create only the local database foundation needed for onboarding.** Start versioned migrations after the form/data contract is agreed: likely `businesses`, `business_members`, `locations`, `loyalty_programs`, `rewards`, `business_theme`, and `promotions`. Keep users global and represent owner/staff relationships as business memberships. Add transaction/account/ledger/redemption tables before wiring real point awards and redemptions—not as arbitrary onboarding extras.
-4. **Add tenant authorization with the schema.** Business-owned rows must be scoped by business membership and protected with RLS; the browser must not choose a tenant or role it is allowed to access. Test cross-business reads/writes before connecting the dashboard or staff UI.
-5. **Replace demo persistence in small slices.** First save onboarding to the local Supabase instance; then load a new business’s empty dashboard; then connect customer enrollment, server-side earning rules, staff transactions, rewards/redemptions, and promotions. Keep any local/demo seed data separate from real onboarding records.
-6. **Choose authentication before production access.** The product direction prefers one global identity across customer/owner/staff relationships, but providers and account recovery are still open. Server-side role checks must precede exposing owner or staff pages.
+1. **Preserve demo fixtures, separate new-business state.** Keep the existing sample dashboard for preview; a new business starts with blank records and honest empty states. Avoid inserting Café Olmo or sample customers as if they were real tenants.
+2. **Finalize the onboarding/data contract.** The current wizard captures name/category, theme/accent, a visits or spend rule, a reward, a first promotion, owner scan access, and an optional staff invite. Item-count rules remain deferred. The full paid amount including tips is intended for spend-based earning; remainder/rounding behavior still needs a decision.
+3. **Create a minimal local Supabase schema after the contract is agreed.** Likely foundations: `businesses`, `business_members`, `locations`, `loyalty_programs`, `rewards`, `business_theme`, and `promotions`. Keep user identity global and business access in memberships. Add loyalty accounts, ledger entries, and redemptions before live transaction processing.
+4. **Add tenant authorization with the schema.** Scope business-owned rows to their business and enforce membership access with RLS and server checks. Test cross-business reads and writes before connecting UI data. Frontend-selected business IDs or roles are never authority.
+5. **Wire onboarding first, then business data in slices.** Save the owner’s setup to local Supabase; make the new-business dashboard load empty; then connect customer enrollment, server-side earning rules, staff transactions, rewards/redemptions, and promotions.
+6. **Choose auth before production access.** The project direction prefers one global identity for customer/owner/staff relationships, but auth providers and account recovery are still open. Keep the current demo wizard post-auth for now; add real signup/session behavior once that decision is made.
 
-The Supabase CLI supports a migration-first local workflow (`migration new`, apply/reset locally, test, then push only when explicitly ready). Local `db reset` rebuilds from migrations and configured seed data, so keep demo seeds isolated and never treat them as new customer businesses. See the [Supabase CLI migration workflow](https://github.com/supabase/cli/blob/develop/apps/cli/src/commands/skill/content/migrations.md) and [multi-tenant isolation guidance](https://github.com/supabase/supabase/blob/master/apps/kb/src/content/faqs/database/multi-tenant-isolation.mdx).
-
-## Decisions to confirm before real point calculation
-
-- **Spending remainder:** the full paid amount, including tips, is intended to count. Should an incomplete `$X → Y points` block round down per transaction, or should leftover spend carry to the next visit? Recommend a simple per-transaction rule for V1 unless merchants strongly value carry-over.
-- **Location:** the demo accepts an optional primary-location name. Before migrations, decide whether one primary physical location is required at launch; the product direction prefers shared loyalty programs across locations by default.
-- **Promotion launch:** onboarding currently requires one first promotion, separate from the earned loyalty reward. Confirm what minimum fields/validity are needed before a promotion can go live.
+The Supabase CLI supports versioned migrations and rebuilding a local database from migrations and configured seed data. Keep test/demo seeds separate from real onboarding records, and use local resets only when the local data may be discarded. See the [Supabase CLI migration workflow](https://github.com/supabase/cli/blob/develop/apps/cli/src/commands/skill/content/migrations.md) and [multi-tenant isolation guidance](https://github.com/supabase/supabase/blob/master/apps/kb/src/content/faqs/database/multi-tenant-isolation.mdx).

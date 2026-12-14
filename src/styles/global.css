@@ -26,6 +26,7 @@
   --animate-wallet-dialog: wallet-dialog-enter 360ms ease-out both;
   --animate-wallet-dialog-exit: wallet-dialog-exit 280ms ease-in both;
   --animate-wallet-backdrop-exit: wallet-backdrop-exit 300ms ease-in both;
+  --animate-demo-shimmer: demo-shimmer 1.35s ease-in-out infinite;
 
   @keyframes card-pop {
     0% {
@@ -81,9 +82,23 @@
       opacity: 0;
     }
   }
+
+  @keyframes demo-shimmer {
+    from {
+      background-position: 100% 0;
+    }
+    to {
+      background-position: -120% 0;
+    }
+  }
 }
 
 @layer components {
+  .demo-skeleton {
+    background-image: linear-gradient(100deg, #211c17 20%, #39322a 45%, #211c17 70%);
+    background-size: 220% 100%;
+  }
+
   .wallet-flip-scene {
     perspective: 1200px;
   }
@@ -145,6 +160,10 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    .demo-skeleton {
+      animation: none;
+    }
+
     .wallet-flip-card,
     .wallet-flip-content {
       transition-duration: 1ms;

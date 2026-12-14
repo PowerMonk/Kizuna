@@ -1,0 +1,31 @@
+---
+import Icon from "./Icon.astro";
+---
+
+<details data-demo-state-control class="group relative">
+  <summary aria-label="Cambiar estado de demostración" class="flex min-h-10 cursor-pointer list-none items-center gap-2 rounded-full border border-line bg-panel px-2.5 text-xs text-paper-muted outline-none transition hover:border-lavender/35 hover:text-paper focus-visible:ring-2 focus-visible:ring-lavender sm:px-3">
+    <span class="grid size-7 place-items-center rounded-full bg-lavender/10 text-lavender"><Icon name="sparkles" size={15} /></span>
+    <span class="hidden text-xs font-medium text-paper sm:inline">Vista demo</span>
+    <span data-demo-state-label class="hidden text-[10px] text-muted md:inline">Con datos</span>
+    <Icon name="chevron-down" size={14} class="text-muted transition group-open:rotate-180" />
+  </summary>
+
+  <div role="group" aria-label="Estado de datos de demostración" class="absolute right-0 top-full z-50 mt-2 w-52 rounded-2xl border border-line bg-panel p-2 shadow-2xl shadow-black/40">
+    <p class="px-3 py-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-muted">Vista de datos</p>
+    <button data-demo-state-choice="ready" type="button" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs text-paper-muted transition hover:bg-panel-highlight hover:text-paper aria-pressed:bg-aqua/10 aria-pressed:text-aqua">
+      Con datos <span data-state-check="ready" class="hidden text-aqua">✓</span>
+    </button>
+    <button data-demo-state-choice="loading" type="button" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs text-paper-muted transition hover:bg-panel-highlight hover:text-paper aria-pressed:bg-lavender/10 aria-pressed:text-lavender">
+      Cargando <span data-state-check="loading" class="hidden text-lavender">✓</span>
+    </button>
+    <button data-demo-state-choice="empty" type="button" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs text-paper-muted transition hover:bg-panel-highlight hover:text-paper aria-pressed:bg-gold/10 aria-pressed:text-gold-bright">
+      Sin datos <span data-state-check="empty" class="hidden text-gold-bright">✓</span>
+    </button>
+    <button data-demo-state-choice="error" type="button" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-xs text-paper-muted transition hover:bg-panel-highlight hover:text-paper aria-pressed:bg-coral/10 aria-pressed:text-coral">
+      Error <span data-state-check="error" class="hidden text-coral">✓</span>
+    </button>
+    <p class="mt-1 border-t border-line px-3 pt-2 text-[9px] leading-relaxed text-muted">Solo para revisar la interfaz. No simula peticiones de red.</p>
+  </div>
+</details>
+
+<script is:inline type="module" src="/scripts/demo-state.js"></script>

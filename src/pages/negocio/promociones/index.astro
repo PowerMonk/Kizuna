@@ -1,5 +1,6 @@
 ---
 import Icon from "../../../components/Icon.astro";
+import DemoStateGroup from "../../../components/DemoStateGroup.astro";
 import OwnerShell from "../../../components/OwnerShell.astro";
 import PromoCard from "../../../components/PromoCard.astro";
 import { promotions } from "../../../data/mock-data";
@@ -26,6 +27,16 @@ const draftPromotions = promotions.filter((promotion) => promotion.status === "B
     </a>
   </div>
 
+  <DemoStateGroup
+    label="promociones del negocio"
+    skeletonLayout="cards"
+    skeletonCount={6}
+    emptyTitle="Aún no tienes promociones"
+    emptyDescription="Crea una primera campaña sencilla para dar a tus clientes una razón para volver."
+    emptyActionLabel="Crear primera promoción"
+    emptyActionHref="/negocio/promociones/nueva/"
+    errorDescription="No se pudieron cargar las promociones. Reintenta o vuelve más tarde."
+  >
   <section aria-label="Resumen de promociones" class="mt-7 grid grid-cols-2 gap-3 lg:grid-cols-4">
     <article class="rounded-2xl border border-line bg-panel p-4 sm:p-5">
       <p class="text-xs text-muted">Promociones activas</p>
@@ -98,6 +109,7 @@ const draftPromotions = promotions.filter((promotion) => promotion.status === "B
       {draftPromotions.map((promotion) => <PromoCard promotion={promotion} />)}
     </div>
   </section>
+  </DemoStateGroup>
 
   <section id="ideas" class="scroll-mt-24 mt-9 overflow-hidden rounded-3xl border border-gold/15 bg-gradient-to-br from-panel-highlight via-panel to-panel p-5 sm:p-7">
     <div class="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
